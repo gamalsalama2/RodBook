@@ -13,7 +13,7 @@
  * those are picked up automatically the next time the user is online).
  */
 
-var CACHE_VERSION = 'rodbook-cache-v2';
+var CACHE_VERSION = 'rodbook-cache-v3';
 
 var CORE_ASSETS = [
   './',
@@ -24,7 +24,8 @@ var CORE_ASSETS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './icon-512-maskable.png'
+  './icon-512-maskable.png',
+  './images/hero-pumpjack.jpg'
 ];
 
 self.addEventListener('install', function(event){

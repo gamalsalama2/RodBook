@@ -2,817 +2,2311 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mobile-first field handbook and engineering calculators for sucker-rod pumping systems, featuring rod/tubing specs, pump unseat, TAC release, and overpull comparisons.">
+<meta property="og:title" content="Rod Pump Field Handbook">
+<meta property="og:description" content="Mobile-first field handbook and engineering calculators for sucker-rod pumping systems.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="RodBook">
-<meta name="theme-color" content="#1E3A5F">
+<meta name="theme-color" content="#123254">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <title>Rod Pump Field Handbook</title>
 <style>
-  :root{
-    --bg:#F6F4EF;
-    --surface:#FFFFFF;
-    --ink:#1B222C;
-    --muted:#6B7280;
-    --steel:#1E3A5F;
-    --steel-dark:#132A44;
-    --accent:#D9822B;
-    --accent-dim:#F1CE9E;
-    --line:#DDD8CB;
-    --good:#3E7B4F;
-    --warn:#B23B3B;
+  :root {
+    --bg: #F2F4F7;
+    --surface: #FFFFFF;
+    --surface-subtle: #EAEFF5;
+    --surface-elevated: #FFFFFF;
+    --ink: #0F172A;
+    --ink-secondary: #334155;
+    --muted: #526072;
+    --line: #D8DFE8;
+    --line-strong: #BCC6D4;
+
+    --brand: #123254;
+    --brand-hover: #0B223B;
+    --brand-ink: #FFFFFF;
+    --brand-soft: #E6EDF5;
+
+    --accent: #C96F12;
+    --accent-hover: #A85B0D;
+    --accent-soft: #FDF2E4;
+    --accent-border: #EAC89E;
+
+    --good: #1F6E43;
+    --good-soft: #E8F5ED;
+    --warn: #B42318;
+    --warn-soft: #FDECEA;
+    --warn-border: #F2C0BA;
+
+    --topbar-bg: rgba(255, 255, 255, 0.9);
+    --sidebar-bg: #0E233A;
+    --sidebar-ink: #E6ECF3;
+    --sidebar-muted: #8FA4BC;
+    --sidebar-line: rgba(255, 255, 255, 0.1);
+    --sidebar-hover: rgba(255, 255, 255, 0.06);
+    --sidebar-active: rgba(240, 154, 54, 0.16);
+    --sidebar-active-ink: #F8C078;
+
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+    --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 18px 42px rgba(15, 23, 42, 0.18);
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --font-display: 'Barlow', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --sidebar-w: 260px;
+    --topbar-h: 56px;
+    --bottomnav-h: 56px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
-  /* ---------- Dark theme overrides ---------- */
   [data-theme="dark"] {
-    --bg: #0F1923;
-    --surface: #1A2535;
-    --ink: #E8EDF3;
-    --muted: #8A9BB0;
-    --steel: #2A5080;
-    --steel-dark: #1A3555;
-    --accent: #E8973A;
-    --accent-dim: #C4813A;
-    --line: #2A3A4A;
-    --good: #4A9B60;
-    --warn: #C84B4B;
+    --bg: #0B1220;
+    --surface: #131D2E;
+    --surface-subtle: #1A263A;
+    --surface-elevated: #182336;
+    --ink: #F1F5F9;
+    --ink-secondary: #CBD5E1;
+    --muted: #94A3B8;
+    --line: #233248;
+    --line-strong: #324662;
+
+    --brand: #2B6CB0;
+    --brand-hover: #367CC6;
+    --brand-ink: #FFFFFF;
+    --brand-soft: rgba(43, 108, 176, 0.18);
+
+    --accent: #F09A36;
+    --accent-hover: #F5AE58;
+    --accent-soft: rgba(240, 154, 54, 0.14);
+    --accent-border: rgba(240, 154, 54, 0.35);
+
+    --good: #4ADE80;
+    --good-soft: rgba(74, 222, 128, 0.12);
+    --warn: #F87171;
+    --warn-soft: rgba(248, 113, 113, 0.14);
+    --warn-border: rgba(248, 113, 113, 0.35);
+
+    --topbar-bg: rgba(11, 18, 32, 0.88);
+    --sidebar-bg: #0E1726;
+    --sidebar-ink: #E2E8F0;
+    --sidebar-muted: #7F93AD;
+    --sidebar-line: rgba(148, 163, 184, 0.14);
+    --sidebar-hover: rgba(148, 163, 184, 0.08);
+    --sidebar-active: rgba(240, 154, 54, 0.16);
+    --sidebar-active-ink: #F8C078;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 20px 50px rgba(0, 0, 0, 0.6);
   }
 
-  [data-theme="dark"] .home-card {
-    box-shadow: 0 2px 8px rgba(0,0,0,.35);
-  }
-  [data-theme="dark"] .home-card:hover {
-    box-shadow: 0 6px 18px rgba(0,0,0,.5);
-    border-color: var(--accent);
-  }
-  [data-theme="dark"] .home-card .lbl {
+  /* ---------- Reset & Base ---------- */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; min-height: 100%; }
+
+  body {
+    background: var(--bg);
     color: var(--ink);
-  }
-  [data-theme="dark"] .back-link {
-    color: var(--accent);
-  }
-  [data-theme="dark"] .btn-add {
-    color: var(--accent);
-    border-color: var(--accent);
-  }
-  [data-theme="dark"] .result-hero .val {
-    color: var(--ink);
-  }
-  [data-theme="dark"] .app-footer a {
-    color: var(--accent);
-  }
-  [data-theme="dark"] .calc-error {
-    background: rgba(178, 59, 59, .18);
-    border-color: var(--warn);
-    color: #ff9b9b;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+    transition: background-color 180ms var(--ease), color 180ms var(--ease);
   }
 
-  /* ---------- Theme toggle ---------- */
-  .theme-btn {
-    margin-left: auto;
-    flex: 0 0 auto;
+  [data-theme="dark"] body {
+    letter-spacing: 0.006em;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  a { color: inherit; }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 0;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* ---------- App Shell ---------- */
+  .app-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Top Bar ---------- */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: var(--topbar-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0 1rem;
+    background: var(--topbar-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .menu-btn {
     background: none;
-    border: 1px solid rgba(255,255,255,.25);
-    color: #fff;
-    width: 36px; height: 36px;
-    border-radius: 8px;
-    display: flex; align-items: center; justify-content: center;
+    border: 1px solid transparent;
+    color: var(--ink);
+    width: 44px;
+    height: 44px;
+    margin-left: -6px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     cursor: pointer;
-    font-size: 1rem;
-    transition: background .15s;
-  }
-  .theme-btn:active { background: rgba(255,255,255,.12); }
-
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  button,input,select,textarea{font-family:inherit;color:inherit;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    overscroll-behavior:none;
-    transition: background-color .2s, color .2s;
-  }
-  h1,h2,h3{
-    font-family:inherit;
-    letter-spacing:.02em;
-    margin:0 0 .4em 0;
-    color:var(--ink);
-  }
-  .eyebrow{
-    text-transform:uppercase;
-    letter-spacing:.14em;
-    font-size:.72rem;
-    font-weight:700;
-    color:var(--accent);
-    margin:0 0 .3em 0;
-  }
-  a{color:inherit;}
-
-  /* ---------- Top bar ---------- */
-  .topbar{
-    position:sticky;top:0;z-index:50;
-    display:flex;align-items:center;gap:.75rem;
-    background:var(--steel);
-    color:#fff;
-    padding:.7rem .9rem;
-    box-shadow:0 2px 10px rgba(0,0,0,.18);
-  }
-  .menu-btn{
-    background:none;border:none;color:#fff;
-    width:40px;height:40px;border-radius:8px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
-    cursor:pointer;flex:0 0 auto;
-  }
-  .menu-btn:active{background:rgba(255,255,255,.12);}
-  .menu-btn span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .2s ease,opacity .2s ease;}
-  .menu-btn.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
-  .menu-btn.open span:nth-child(2){opacity:0;}
-  .menu-btn.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
-
-  .topbar-title{display:flex;align-items:center;gap:.55rem;min-width:0;}
-  .topbar-title.home-link{
-    background:none;border:none;padding:0;cursor:pointer;text-align:left;
-    color:inherit;font:inherit;
-    -webkit-tap-highlight-color:transparent;
-  }
-  .topbar-title.home-link:active{opacity:.75;}
-  .rig-icon{flex:0 0 auto;opacity:.95;}
-  .topbar-title .tt{
-    font-weight:800;font-size:1.0rem;letter-spacing:.02em;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-  }
-  .topbar-title .ts{
-    display:block;font-size:.66rem;color:var(--accent-dim);
-    letter-spacing:.1em;text-transform:uppercase;font-weight:600;
-  }
-  .install-btn{
-    margin-left:.4rem;flex:0 0 auto;
-    display:none;align-items:center;gap:.35rem;
-    background:var(--accent);color:#1B222C;border:none;
-    padding:.45rem .8rem;border-radius:999px;
-    font-size:.78rem;font-weight:800;cursor:pointer;
-    white-space:nowrap;
-  }
-  .install-btn:active{background:#c17420;}
-  .install-btn svg{flex:0 0 auto;}
-
-  /* ---------- Drawer ---------- */
-  .scrim{
-    position:fixed;inset:0;background:rgba(10,14,20,.45);
-    opacity:0;pointer-events:none;transition:opacity .22s ease;z-index:60;
-  }
-  .scrim.show{opacity:1;pointer-events:auto;}
-  .drawer{
-    position:fixed;top:0;bottom:0;left:0;width:82%;max-width:320px;
-    background:var(--steel-dark);color:#fff;
-    transform:translateX(-105%);transition:transform .25s ease;
-    z-index:70;display:flex;flex-direction:column;
-    box-shadow:4px 0 24px rgba(0,0,0,.35);
-  }
-  .drawer.show{transform:translateX(0);}
-  .drawer-head{
-    padding:1.1rem 1.1rem .9rem;border-bottom:1px solid rgba(255,255,255,.1);
-  }
-  .drawer-head .tt{font-weight:800;font-size:1.05rem;}
-  .drawer-head .ts{color:var(--accent-dim);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;margin-top:.2rem;}
-  .drawer-body{overflow-y:auto;padding:.6rem 0 1.5rem;}
-  .drawer-group-label{
-    padding:.9rem 1.1rem .3rem;font-size:.68rem;letter-spacing:.14em;
-    text-transform:uppercase;color:rgba(255,255,255,.45);font-weight:700;
-  }
-  .drawer-link{
-    display:flex;align-items:center;gap:.7rem;
-    width:100%;text-align:left;background:none;border:none;color:#fff;
-    padding:.75rem 1.1rem;font-size:.95rem;cursor:pointer;
-    border-left:3px solid transparent;
-  }
-  .drawer-link:active{background:rgba(255,255,255,.06);}
-  .drawer-link.active{
-    background:rgba(217,130,43,.14);
-    border-left-color:var(--accent);
-    color:var(--accent-dim);
-    font-weight:700;
-  }
-  .drawer-link .dot{width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.55;flex:0 0 auto;}
-
-  /* ---------- Main ---------- */
-  main{padding:1.1rem 1rem 3rem;max-width:720px;margin:0 auto;}
-  .page{display:none;animation:fadeIn .18s ease;}
-  .page.active{display:block;}
-  @keyframes fadeIn{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:translateY(0);}}
-
-  .card{
-    background:var(--surface);border:1px solid var(--line);
-    border-radius:12px;padding:1rem 1.05rem;margin-bottom:.9rem;
-    box-shadow:0 1px 3px rgba(0,0,0,.03);
-    color:var(--ink);
-    transition:background-color .2s ease, border-color .2s ease, color .2s ease;
-  }
-  .card h3{color:var(--ink);}
-  .home-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;margin-top:1rem;}
-  .home-card{
-    background:var(--surface);border:1px solid var(--line);border-radius:12px;
-    padding:1rem .9rem;cursor:pointer;text-align:left;
-    display:flex;flex-direction:column;gap:.35rem;
-    color:var(--ink);
-    box-shadow:0 1px 3px rgba(0,0,0,.04);
-    transition:transform .15s ease, border-color .15s ease, box-shadow .15s ease, background-color .2s ease;
-  }
-  .home-card:hover{
-    border-color:var(--accent);
-    transform:translateY(-2px);
-    box-shadow:0 4px 14px rgba(0,0,0,.08);
-  }
-  .home-card:active{
-    border-color:var(--accent);
-    transform:scale(0.98);
-  }
-  .home-card .ic{font-size:1.35rem;}
-  .home-card .lbl{font-weight:700;font-size:.9rem;color:var(--ink);}
-  .home-card .sub{font-size:.74rem;color:var(--muted);}
-
-  table{width:100%;border-collapse:collapse;font-size:.86rem;}
-  th,td{padding:.5rem .45rem;text-align:right;border-bottom:1px solid var(--line);}
-  th:first-child,td:first-child{text-align:left;}
-  th{
-    font-size:.66rem;text-transform:uppercase;letter-spacing:.06em;
-    color:var(--muted);font-weight:700;
-  }
-  td{font-variant-numeric:tabular-nums;}
-  tr:last-child td{border-bottom:none;}
-  .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
-
-  .tabs{display:flex;gap:.4rem;margin-bottom:.8rem;flex-wrap:wrap;}
-  .tab-btn{
-    border:1px solid var(--line);background:var(--surface);color:var(--ink);
-    padding:.45rem .85rem;border-radius:999px;font-size:.82rem;font-weight:700;
-    cursor:pointer;
-  }
-  .tab-btn.active{background:var(--steel);color:#fff;border-color:var(--steel);}
-
-  .kv{display:grid;grid-template-columns:1fr auto;gap:.35rem .8rem;font-size:.86rem;padding:.25rem 0;border-bottom:1px dashed var(--line);}
-  .kv:last-child{border-bottom:none;}
-  .kv .k{color:var(--muted);}
-  .kv .v{font-weight:700;font-variant-numeric:tabular-nums;}
-
-  .note{
-    font-size:.78rem;color:var(--muted);line-height:1.5;margin-top:.6rem;
-    border-left:3px solid var(--accent-dim);padding:.3rem 0 .3rem .6rem;
-  }
-  .status{
-    font-size:.72rem;color:var(--muted);margin:.4rem 0 1rem;
-    display:flex;align-items:center;gap:.4rem;
-  }
-  .status .dot{width:7px;height:7px;border-radius:50%;background:var(--good);}
-  .status.err .dot{background:var(--warn);}
-
-  .stub{
-    text-align:center;padding:2.5rem 1rem;color:var(--muted);
-  }
-  .stub .ic{font-size:2rem;margin-bottom:.6rem;display:block;}
-  .stub .t{font-weight:700;color:var(--ink);margin-bottom:.3rem;}
-
-  .back-link{
-    display:inline-flex;align-items:center;gap:.35rem;
-    background:none;border:none;color:var(--steel);font-weight:700;
-    font-size:.82rem;padding:0 0 .9rem;cursor:pointer;
+    flex: 0 0 auto;
+    transition: background-color 150ms var(--ease);
   }
 
-  section.page > h1{font-size:1.25rem;}
-  .section-sub{color:var(--muted);font-size:.84rem;margin:-.3rem 0 1rem;}
+  .menu-btn:hover { background: var(--surface-subtle); }
 
-  /* ---------- Calculator forms ---------- */
-  .card h3{font-size:.95rem;}
-  .card-label{
-    font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;
-    color:var(--muted);font-weight:700;margin:0 0 .55rem 0;
+  .topbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    background: none;
+    border: none;
+    padding: 0.25rem 0;
+    cursor: pointer;
+    color: var(--ink);
+    min-width: 0;
+    white-space: nowrap;
   }
-  .field-row{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:.6rem;}
-  .field-row.cols-3{grid-template-columns:1fr 1fr 1fr;}
-  .field{display:flex;flex-direction:column;gap:.3rem;}
-  .field label{font-size:.72rem;color:var(--muted);font-weight:600;}
+
+  .topbar-brand .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #123254;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+
+  .topbar-brand .brand-text {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-crumb {
+    display: none;
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+  }
+
+  .icon-btn {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink-secondary);
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex: 0 0 auto;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease);
+  }
+
+  .icon-btn:hover {
+    background: var(--surface-subtle);
+    border-color: var(--line-strong);
+    color: var(--ink);
+  }
+
+  .install-btn {
+    display: none;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--brand);
+    color: var(--brand-ink);
+    border: none;
+    padding: 0 0.9rem;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    transition: background-color 150ms var(--ease);
+  }
+
+  .install-btn:hover { background: var(--brand-hover); }
+
+  /* ---------- Sidebar / Mobile Drawer ---------- */
+  .scrim {
+    position: fixed;
+    inset: 0;
+    background: rgba(8, 13, 24, 0.55);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms var(--ease);
+    z-index: 60;
+  }
+
+  .scrim.show { opacity: 1; pointer-events: auto; }
+
+  .drawer {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 84%;
+    max-width: 300px;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-ink);
+    transform: translateX(-105%);
+    transition: transform 220ms var(--ease);
+    z-index: 70;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--sidebar-line);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .drawer.show { transform: translateX(0); }
+
+  .drawer-head {
+    padding: 1rem 1.15rem;
+    height: var(--topbar-h);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--sidebar-line);
+    flex: 0 0 auto;
+  }
+
+  .drawer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: none;
+    border: none;
+    padding: 0;
+    color: #FFFFFF;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  .drawer-brand .brand-mark {
+    width: 30px;
+    height: 30px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .drawer-brand span {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .drawer-close {
+    background: none;
+    border: none;
+    color: var(--sidebar-muted);
+    width: 40px;
+    height: 40px;
+    margin-right: -8px;
+    border-radius: var(--radius-sm);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .drawer-close:hover { background: var(--sidebar-hover); color: #FFFFFF; }
+
+  .drawer-body {
+    overflow-y: auto;
+    padding: 0.85rem 0.75rem 1.5rem;
+    flex: 1;
+  }
+
+  .drawer-group-label {
+    padding: 1rem 0.65rem 0.4rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--sidebar-muted);
+  }
+
+  .drawer-link {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    width: 100%;
+    text-align: left;
+    background: none;
+    border: none;
+    color: var(--sidebar-ink);
+    padding: 0.62rem 0.75rem;
+    min-height: 44px;
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    margin-bottom: 2px;
+    transition: background-color 140ms var(--ease), color 140ms var(--ease);
+    white-space: nowrap;
+  }
+
+  .drawer-link svg {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    opacity: 0.75;
+  }
+
+  .drawer-link:hover {
+    background: var(--sidebar-hover);
+    color: #FFFFFF;
+  }
+
+  .drawer-link.active {
+    background: var(--sidebar-active);
+    color: var(--sidebar-active-ink);
+    font-weight: 600;
+  }
+
+  .drawer-link.active svg { opacity: 1; }
+
+  .drawer-link .label-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ---------- Main Content ---------- */
+  main {
+    flex: 1;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 1.25rem 1rem calc(var(--bottomnav-h) + 2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .page {
+    display: none;
+    animation: pageIn 180ms var(--ease);
+  }
+
+  .page.active { display: block; }
+
+  @keyframes pageIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .page-header {
+    margin-bottom: 1.35rem;
+  }
+
+  .eyebrow {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin: 0 0 0.3rem 0;
+  }
+
+  .page-header h1 {
+    font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+    line-height: 1.15;
+    margin-bottom: 0.4rem;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    font-size: 0.94rem;
+    line-height: 1.5;
+    margin: 0;
+    max-width: 68ch;
+  }
+
+  /* ---------- Home Hero ---------- */
+  .hero {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    min-height: 250px;
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(125deg, #0D2036 0%, #153759 60%, #1E4469 100%);
+    box-shadow: var(--shadow-md);
+  }
+
+  .hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 45%;
+    display: block;
+  }
+
+  .hero-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      95deg,
+      rgba(9, 19, 34, 0.92) 0%,
+      rgba(11, 24, 42, 0.78) 48%,
+      rgba(11, 24, 42, 0.25) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 1.75rem 1.5rem;
+    max-width: 580px;
+    color: #FFFFFF;
+  }
+
+  .hero-meta {
+    font-size: 0.78rem;
+    color: rgba(226, 232, 240, 0.85);
+    margin: 0 0 0.65rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+  }
+
+  .hero-content h1 {
+    color: #FFFFFF;
+    font-size: clamp(1.9rem, 4vw, 2.75rem);
+    line-height: 1.08;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.015em;
+  }
+
+  .hero-content p.hero-desc {
+    color: rgba(226, 232, 240, 0.9);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0 0 1.25rem 0;
+    max-width: 48ch;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #0F172A;
+    border: none;
+    border-radius: var(--radius-sm);
+    padding: 0.72rem 1.2rem;
+    min-height: 44px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms var(--ease), transform 140ms var(--ease);
+  }
+
+  .hero-cta:hover { background: var(--accent-hover); color: #0F172A; }
+  .hero-cta:active { transform: scale(0.98); }
+
+  /* ---------- Search Toolbar ---------- */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 0 0.85rem;
+    min-height: 48px;
+    margin-bottom: 1.75rem;
+    transition: border-color 150ms var(--ease), box-shadow 150ms var(--ease);
+  }
+
+  .search-bar:focus-within {
+    border-color: var(--brand);
+    box-shadow: 0 0 0 3px var(--brand-soft);
+  }
+
+  .search-bar svg {
+    color: var(--muted);
+    flex: 0 0 auto;
+  }
+
+  .search-bar input {
+    border: none;
+    background: transparent;
+    width: 100%;
+    font-size: 0.94rem;
+    padding: 0.65rem 0;
+    color: var(--ink);
+    outline: none;
+  }
+
+  .search-bar input::placeholder { color: var(--muted); }
+
+  .search-clear {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.35rem 0.55rem;
+    border-radius: 6px;
+    cursor: pointer;
+    display: none;
+    white-space: nowrap;
+  }
+
+  .search-clear:hover { color: var(--ink); background: var(--surface-subtle); }
+  .search-clear.show { display: inline-flex; }
+
+  /* ---------- Home Section Groups ---------- */
+  .group-section { margin-bottom: 2rem; }
+
+  .group-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 0.9rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .group-head h2 {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .group-count {
+    font-size: 0.8rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .home-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+  }
+
+  .home-grid.calc-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1.05rem 1.05rem 1.1rem;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    color: var(--ink);
+    position: relative;
+    transition: border-color 160ms var(--ease), transform 160ms var(--ease), box-shadow 160ms var(--ease);
+  }
+
+  .home-card:hover {
+    border-color: var(--brand);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+
+  .home-card:active { transform: scale(0.985); }
+
+  .home-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: var(--brand-soft);
+    color: var(--brand);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+  }
+
+  .home-card.is-calc .card-icon {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .home-card .arrow-affordance {
+    color: var(--muted);
+    transition: transform 160ms var(--ease), color 160ms var(--ease);
+  }
+
+  .home-card:hover .arrow-affordance {
+    color: var(--brand);
+    transform: translateX(3px);
+  }
+
+  .home-card.is-calc:hover .arrow-affordance {
+    color: var(--accent);
+  }
+
+  .home-card .lbl {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.04rem;
+    line-height: 1.2;
+    color: var(--ink);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .home-card .sub {
+    font-size: 0.82rem;
+    line-height: 1.4;
+    color: var(--muted);
+    display: block;
+  }
+
+  .home-card.is-calc {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.95rem;
+    padding: 1.1rem 1.15rem;
+  }
+
+  .home-card.is-calc .card-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .search-empty {
+    text-align: center;
+    padding: 2.5rem 1.25rem;
+    color: var(--muted);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    display: none;
+  }
+
+  /* ---------- Cards & Content Blocks ---------- */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.25rem;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+
+  .card h3 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--ink);
+  }
+
+  .card-label {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--ink-secondary);
+    margin: 0 0 0.85rem 0;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .card-label-hint {
+    font-size: 0.76rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .meta-line {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0.25rem 0 1rem;
+  }
+
+  .meta-line.err { color: var(--warn); font-weight: 600; }
+
+  /* ---------- Segmented Tabs ---------- */
+  .tabs-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 1rem;
+    scrollbar-width: none;
+  }
+
+  .tabs-wrap::-webkit-scrollbar { display: none; }
+
+  .tabs {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    min-width: min-content;
+  }
+
+  .tab-btn {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    padding: 0.52rem 0.95rem;
+    min-height: 38px;
+    border-radius: 7px;
+    font-size: 0.84rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    flex: 0 0 auto;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease), box-shadow 150ms var(--ease);
+  }
+
+  .tab-btn:hover { color: var(--ink); }
+
+  .tab-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* ---------- Tables ---------- */
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -0.25rem;
+    padding: 0 0.25rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+
+  th, td {
+    padding: 0.65rem 0.65rem;
+    text-align: right;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+  }
+
+  th:first-child, td:first-child {
+    text-align: left;
+    padding-left: 0.5rem;
+  }
+
+  th:last-child, td:last-child {
+    padding-right: 0.5rem;
+  }
+
+  th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--muted);
+    border-bottom: 1px solid var(--line-strong);
+    white-space: nowrap;
+  }
+
+  td {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.83rem;
+    color: var(--ink);
+  }
+
+  td:first-child {
+    font-weight: 600;
+  }
+
+  tbody tr {
+    transition: background-color 120ms var(--ease);
+  }
+
+  tbody tr:hover {
+    background: var(--surface-subtle);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  /* ---------- Key-Value Rows ---------- */
+  .kv {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 0.45rem 1rem;
+    font-size: 0.88rem;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .kv:first-of-type { padding-top: 0.15rem; }
+  .kv:last-child { border-bottom: none; padding-bottom: 0.15rem; }
+  .kv .k { color: var(--muted); }
+
+  .kv .v {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  .kv .v.is-warn { color: var(--warn); font-family: var(--font-body); font-size: 0.8rem; }
+
+  /* ---------- Tubing Grid ---------- */
+  .tubing-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .tubing-grid .card { margin-bottom: 0; }
+
+  .tubing-head {
+    margin-bottom: 0.85rem;
+    padding-bottom: 0.7rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .tubing-size {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .tubing-meta {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+  }
+
+  /* ---------- Callout Notes (no thick left bar) ---------- */
+  .note {
+    font-size: 0.82rem;
+    color: var(--ink-secondary);
+    line-height: 1.55;
+    margin: 0.85rem 0 0 0;
+    padding: 0.7rem 0.9rem;
+    background: var(--surface-subtle);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+  }
+
+  .prose-block p {
+    font-size: 0.92rem;
+    line-height: 1.62;
+    color: var(--ink-secondary);
+    margin: 0 0 0.65rem 0;
+    max-width: 72ch;
+  }
+
+  .prose-block p:last-child { margin-bottom: 0; }
+
+  .content-list {
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.65;
+    color: var(--ink-secondary);
+  }
+
+  .content-list li { margin-bottom: 0.25rem; }
+
+  /* ---------- Reference Diagrams + Zoom ---------- */
+  .ref-image-wrap {
+    position: relative;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid var(--line);
+    margin-bottom: 0.6rem;
+    cursor: zoom-in;
+  }
+
+  [data-theme="dark"] .ref-image-wrap {
+    background: #F8FAFC;
+  }
+
+  .ref-image {
+    width: 100%;
+    max-height: 460px;
+    object-fit: contain;
+    display: block;
+    margin: 0 auto;
+    padding: 0.5rem;
+  }
+
+  .ref-image-caption {
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+    margin: 0 0 0.35rem 0;
+  }
+
+  .zoom-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    position: absolute;
+    right: 0.6rem;
+    bottom: 0.6rem;
+    background: rgba(15, 23, 42, 0.82);
+    color: #FFFFFF;
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 0.3rem 0.55rem;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+
+  /* ---------- Lightbox ---------- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: rgba(8, 12, 20, 0.92);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+  }
+
+  .lightbox.show { display: flex; }
+
+  .lightbox-close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(15, 23, 42, 0.7);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  .lightbox-close:hover { background: rgba(255, 255, 255, 0.16); }
+
+  .lightbox img {
+    max-width: 100%;
+    max-height: 82vh;
+    object-fit: contain;
+    background: #FFFFFF;
+    border-radius: var(--radius-sm);
+    padding: 0.5rem;
+  }
+
+  .lightbox-caption {
+    color: #E2E8F0;
+    font-size: 0.86rem;
+    margin-top: 0.85rem;
+    text-align: center;
+    max-width: 72ch;
+  }
+
+  /* ---------- Empty / Loading Stubs ---------- */
+  .stub {
+    text-align: center;
+    padding: 2.5rem 1.25rem;
+    color: var(--muted);
+  }
+
+  .stub-icon {
+    width: 44px;
+    height: 44px;
+    margin: 0 auto 0.75rem;
+    border-radius: 12px;
+    background: var(--surface-subtle);
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .stub .t {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.25rem;
+  }
+
+  /* ---------- Calculator Workbench ---------- */
+  .calc-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: start;
+  }
+
+  .calc-results-col .result-empty {
+    background: var(--surface);
+    border: 1px dashed var(--line-strong);
+    border-radius: var(--radius-md);
+    padding: 2rem 1.25rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .field-row:last-child { margin-bottom: 0; }
+  .field-row.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 0;
+  }
+
+  .field label {
+    font-size: 0.78rem;
+    color: var(--ink-secondary);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
   .field input[type=number],
   .field input[type=text],
-  .field select{
-    font-size:.92rem;padding:.5rem .55rem;border:1px solid var(--line);
-    border-radius:8px;background:var(--bg);color:var(--ink);
-    font-family:inherit;width:100%;
-  }
-  .field input:focus,.field select:focus{outline:2px solid var(--accent-dim);border-color:var(--accent);}
-
-  .row-item{
-    border:1px solid var(--line);border-radius:10px;padding:.7rem .7rem .2rem;
-    margin-bottom:.6rem;background:var(--bg);position:relative;
-  }
-  .row-item .row-remove{
-    position:absolute;top:.5rem;right:.5rem;background:none;border:none;
-    color:var(--warn);font-size:1.1rem;line-height:1;cursor:pointer;padding:.2rem .4rem;
-  }
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:.4rem;
-    border:none;border-radius:9px;font-weight:700;font-size:.86rem;
-    padding:.6rem 1rem;cursor:pointer;font-family:inherit;
-  }
-  .btn-add{background:var(--surface);border:1px dashed var(--accent);color:var(--steel);width:100%;margin-bottom:1rem;}
-  .btn-primary{background:var(--steel);color:#fff;width:100%;padding:.75rem;font-size:.92rem;}
-  .btn-primary:active{background:var(--steel-dark);}
-
-  .result-card{border-color:var(--accent);}
-  .result-hero{
-    text-align:center;padding:.4rem 0 1rem;border-bottom:1px solid var(--line);margin-bottom:.7rem;
-  }
-  .result-hero .lbl{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;}
-  .result-hero .val{font-size:1.7rem;font-weight:800;color:var(--steel);font-variant-numeric:tabular-nums;}
-  .result-hero .val small{font-size:1rem;font-weight:700;color:var(--muted);}
-  .result-hero.warn .val{color:var(--warn);}
-  .calc-error{
-    background:#FBEAEA;border:1px solid var(--warn);color:var(--warn);
-    border-radius:10px;padding:.7rem .8rem;font-size:.84rem;margin-bottom:.8rem;
+  .field select {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.92rem;
+    padding: 0 0.7rem;
+    min-height: 44px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+    color: var(--ink);
+    width: 100%;
+    transition: border-color 140ms var(--ease), box-shadow 140ms var(--ease);
   }
 
-  /* ---------- Reference images ---------- */
-  .ref-image{
-    width:100%;height:auto;display:block;border-radius:10px;
-    margin:0 0 .6rem 0;background:var(--bg);border:1px solid var(--line);
-  }
-  .ref-image-caption{
-    font-size:.76rem;color:var(--muted);text-align:center;margin:-.3rem 0 .7rem 0;
+  [data-theme="dark"] .field input,
+  [data-theme="dark"] .field select {
+    background: var(--bg);
   }
 
-  /* ---------- App footer ---------- */
-  .app-footer{
-    margin-top:1.6rem;padding-top:1.1rem;border-top:1px solid var(--line);
-    text-align:center;font-size:.78rem;color:var(--muted);
+  .field input::placeholder { color: var(--muted); opacity: 0.75; }
+
+  .field input:focus,
+  .field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
   }
-  .app-footer .dev-line{font-weight:700;color:var(--ink);margin-bottom:.3rem;}
-  .app-footer a{color:var(--steel);text-decoration:none;font-weight:600;}
-  .app-footer .contact-row{
-    display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:.2rem;
+
+  .field-hint {
+    font-size: 0.76rem;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .row-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 2.75rem 0.75rem 0.75rem;
+    margin-bottom: 0.65rem;
+    background: var(--surface-subtle);
+    position: relative;
+  }
+
+  .row-item .row-remove {
+    position: absolute;
+    top: 50%;
+    right: 0.35rem;
+    transform: translateY(-50%);
+    width: 36px;
+    height: 36px;
+    border-radius: 7px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 140ms var(--ease), background-color 140ms var(--ease);
+  }
+
+  .row-item .row-remove:hover {
+    color: var(--warn);
+    background: var(--warn-soft);
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 0.65rem;
+    align-items: center;
+    margin-top: 0.25rem;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    font-size: 0.88rem;
+    min-height: 44px;
+    padding: 0.6rem 1.15rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), transform 120ms var(--ease);
+  }
+
+  .btn:active { transform: scale(0.985); }
+
+  .btn-add {
+    background: transparent;
+    border: 1px dashed var(--line-strong);
+    color: var(--brand);
+    width: 100%;
+    font-size: 0.84rem;
+  }
+
+  .btn-add:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .btn-primary {
+    background: var(--brand);
+    color: var(--brand-ink);
+    flex: 1;
+    min-height: 48px;
+    font-size: 0.94rem;
+  }
+
+  .btn-primary:hover { background: var(--brand-hover); }
+
+  .btn-secondary {
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    color: var(--ink-secondary);
+    min-height: 48px;
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-subtle);
+    color: var(--ink);
+  }
+
+  /* ---------- Results ---------- */
+  .result-card {
+    border-color: var(--accent-border);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .result-hero {
+    padding: 0.35rem 0 1.05rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 0.75rem;
+  }
+
+  .result-hero .lbl {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .result-hero .val {
+    font-family: var(--font-mono);
+    font-size: clamp(1.85rem, 4vw, 2.3rem);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .result-hero .val small {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .result-hero.warn .val { color: var(--warn); }
+
+  .result-hero .state-tag {
+    display: inline-block;
+    margin-top: 0.45rem;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--good);
+  }
+
+  .result-hero.warn .state-tag { color: var(--warn); }
+
+  .compare-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.65rem;
+    margin-bottom: 1rem;
+  }
+
+  .key-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem;
+    margin: 0.25rem 0 0.95rem;
+  }
+
+  .key-metrics.single {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .key-metric {
+    background: var(--brand-soft);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    padding: 0.85rem 0.95rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .key-metric.is-accent {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  .key-metric .km-lbl {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: var(--ink-secondary);
+    line-height: 1.25;
+  }
+
+  .key-metric .km-val {
+    font-family: var(--font-mono);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--brand);
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-theme="dark"] .key-metric .km-val {
+    color: #93C5FD;
+  }
+
+  .key-metric.is-accent .km-val,
+  [data-theme="dark"] .key-metric.is-accent .km-val {
+    color: var(--accent);
+  }
+
+  .key-metric .km-val small {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-left: 0.15rem;
+  }
+
+  .key-metric.is-wide {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 1.05rem;
+  }
+
+  @media (max-width: 520px) {
+    .key-metrics { grid-template-columns: minmax(0, 1fr); }
+    .key-metric {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .key-metric .km-val { font-size: 1.3rem; }
+  }
+
+  .compare-box {
+    background: var(--surface-subtle);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.65rem;
+    text-align: center;
+  }
+
+  .compare-box .m-name {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 0.25rem;
+  }
+
+  .compare-box .m-val {
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .compare-box .m-unit {
+    font-size: 0.72rem;
+    color: var(--muted);
+  }
+
+  .compare-box.is-err .m-val {
+    font-family: var(--font-body);
+    font-size: 0.76rem;
+    color: var(--warn);
+  }
+
+  .calc-error {
+    background: var(--warn-soft);
+    border: 1px solid var(--warn-border);
+    color: var(--warn);
+    border-radius: var(--radius-sm);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.86rem;
+    font-weight: 500;
+    margin-bottom: 0.9rem;
+  }
+
+  /* ---------- Footer ---------- */
+  .app-footer {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .app-footer .dev-line {
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .app-footer .contact-row {
+    display: flex;
+    gap: 0.5rem 1.15rem;
+    flex-wrap: wrap;
+  }
+
+  .app-footer a {
+    color: var(--brand);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .app-footer a:hover { text-decoration: underline; }
+
+  /* ---------- Mobile Bottom Tab Bar ---------- */
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 45;
+    height: calc(var(--bottomnav-h) + env(safe-area-inset-bottom, 0px));
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    background: var(--topbar-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-top: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    align-items: center;
+  }
+
+  .bnav-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    height: 100%;
+    min-height: 44px;
+    padding: 4px 2px;
+    font-size: 0.68rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 140ms var(--ease);
+  }
+
+  .bnav-btn svg { width: 20px; height: 20px; }
+  .bnav-btn.active { color: var(--brand); }
+  [data-theme="dark"] .bnav-btn.active { color: var(--accent); }
+
+  /* ---------- Small Mobile Refinements ---------- */
+  @media (max-width: 520px) {
+    .field-row.cols-3 { grid-template-columns: 1fr 1fr; }
+    .compare-strip { grid-template-columns: 1fr; }
+    .compare-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+    }
+    .compare-box .m-name { margin-bottom: 0; }
+    .hero { min-height: 230px; }
+    .hero-content { padding: 1.35rem 1.2rem; }
+  }
+
+  /* ---------- Tablet ---------- */
+  @media (min-width: 680px) {
+    main { padding: 1.75rem 1.5rem calc(var(--bottomnav-h) + 2.5rem); }
+    .home-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .home-grid.calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tubing-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .app-footer {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  /* ---------- Desktop Persistent Sidebar ---------- */
+  @media (min-width: 1024px) {
+    .drawer {
+      transform: none;
+      width: var(--sidebar-w);
+      max-width: var(--sidebar-w);
+      box-shadow: none;
+      z-index: 40;
+    }
+
+    .drawer-close { display: none; }
+    .scrim { display: none !important; }
+    .menu-btn { display: none; }
+    .bottom-nav { display: none; }
+
+    .topbar {
+      margin-left: var(--sidebar-w);
+      padding: 0 2rem;
+    }
+
+    .topbar-brand { display: none; }
+    .topbar-crumb { display: block; }
+
+    main {
+      margin-left: var(--sidebar-w);
+      width: calc(100% - var(--sidebar-w));
+      max-width: none;
+      padding: 2rem 2.25rem 3.5rem;
+    }
+
+    .page-inner {
+      max-width: 1120px;
+    }
+
+    .hero { min-height: 290px; }
+    .hero-content { padding: 2.35rem 2.5rem; }
+
+    .home-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+    .home-grid.calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+
+    .tubing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.15rem; }
+
+    .calc-layout {
+      grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+      gap: 1.5rem;
+    }
+
+    .calc-results-col {
+      position: sticky;
+      top: calc(var(--topbar-h) + 1.5rem);
+    }
   }
 </style>
 </head>
 <body>
 
-<div class="topbar">
-  <button class="menu-btn" id="menuBtn" aria-label="Open menu"><span></span><span></span><span></span></button>
-  <button class="topbar-title home-link" id="homeLink" type="button" aria-label="Go to Home page">
-    <svg class="rig-icon" width="26" height="26" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M6 40H42" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-      <path d="M14 40V22" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-      <path d="M8 22H22L18 14H12L8 22Z" stroke="#D9822B" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M18 14L26 8" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="27" cy="7" r="2.4" stroke="#fff" stroke-width="2"/>
-      <path d="M18 14L30 20" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-      <path d="M30 20V40" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
-      <path d="M30 20L38 24V40" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
-    </svg>
-    <div>
-      <span class="tt">Rod Pump Handbook</span>
-      <span class="ts">Field Reference</span>
+<div class="app-shell">
+
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" type="button" aria-label="Open navigation menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <button class="topbar-brand" id="homeLink" type="button" aria-label="Go to Home page">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 48 48" fill="none">
+            <path d="M6 40H42" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M14 40V22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M8 22H22L18 14H12L8 22Z" stroke="#F09A36" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M18 14L28 7" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M18 14L30 20V40" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">RodBook</span>
+      </button>
+      <span class="topbar-crumb" id="topbarCrumb">Overview</span>
     </div>
-  </button>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Toggle dark/light theme">🌙</button>
-  <button class="install-btn" id="installBtn" type="button" aria-label="Install app">
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
-    Install
-  </button>
+
+    <div class="topbar-actions">
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch color theme" title="Toggle light/dark theme"></button>
+      <button class="install-btn" id="installBtn" type="button" aria-label="Install app">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+        Install
+      </button>
+    </div>
+  </header>
+
+  <!-- MOBILE SCRIM -->
+  <div class="scrim" id="scrim"></div>
+
+  <!-- SIDEBAR / DRAWER -->
+  <nav class="drawer" id="drawer" aria-label="Main navigation">
+    <div class="drawer-head">
+      <button class="drawer-brand" id="drawerBrand" type="button" aria-label="RodBook Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 48 48" fill="none">
+            <path d="M6 40H42" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M14 40V22" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M8 22H22L18 14H12L8 22Z" stroke="#F09A36" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M18 14L28 7" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+            <path d="M18 14L30 20V40" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>RodBook</span>
+      </button>
+      <button class="drawer-close" id="drawerClose" type="button" aria-label="Close navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawerBody">
+      <button class="drawer-link" data-page="home" type="button"><span class="nav-ic" data-icon="home"></span><span class="label-text">Overview</span></button>
+
+      <div class="drawer-group-label">Reference library</div>
+      <button class="drawer-link" data-page="rods" type="button"><span class="nav-ic" data-icon="rods"></span><span class="label-text">Sucker Rods</span></button>
+      <button class="drawer-link" data-page="tubing" type="button"><span class="nav-ic" data-icon="tubing"></span><span class="label-text">Tubing</span></button>
+      <div id="referenceDrawerLinks"></div>
+
+      <div class="drawer-group-label">Engineering calculators</div>
+      <button class="drawer-link" data-page="calc-unset-pump" type="button"><span class="nav-ic" data-icon="pump"></span><span class="label-text">Unseat DH Pump</span></button>
+      <button class="drawer-link" data-page="calc-unset-tac" type="button"><span class="nav-ic" data-icon="anchor"></span><span class="label-text">Unseat TAC</span></button>
+      <button class="drawer-link" data-page="calc-tac-overpull" type="button"><span class="nav-ic" data-icon="compare"></span><span class="label-text">TAC Overpull</span></button>
+      <button class="drawer-link" data-page="calc-capacity" type="button"><span class="nav-ic" data-icon="calc"></span><span class="label-text">Field Calculators</span></button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <main>
+    <div class="page-inner">
+
+      <!-- HOME -->
+      <section class="page active" id="page-home" data-title="Overview">
+        <div class="hero">
+          <img class="hero-img" src="images/hero-pumpjack.jpg" alt="Sucker-rod pumping unit at dawn" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+          <div class="hero-scrim" aria-hidden="true"></div>
+          <div class="hero-content">
+            <p class="hero-meta">
+              <span>7 reference catalogs</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>4 field calculators</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Offline ready</span>
+            </p>
+            <h1>Rod Pump Field Handbook</h1>
+            <p class="hero-desc">Engineering reference data, dimensional schematics, and field-tested load calculators for sucker-rod pumping operations.</p>
+            <button type="button" class="hero-cta" id="heroCalcBtn">
+              Open Calculators
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="search-bar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="homeSearch" placeholder="Search rods, tubing, TAC, fishing tools, calculators..." aria-label="Search handbook modules">
+          <button type="button" class="search-clear" id="homeSearchClear">Clear</button>
+        </div>
+
+        <div class="group-section" id="homeRefSection">
+          <div class="group-head">
+            <h2>Reference Library</h2>
+            <span class="group-count" id="homeRefCount">7 catalogs</span>
+          </div>
+          <div class="home-grid" id="homeRefGrid"></div>
+        </div>
+
+        <div class="group-section" id="homeCalcSection">
+          <div class="group-head">
+            <h2>Engineering Calculators</h2>
+            <span class="group-count" id="homeCalcCount">4 tools</span>
+          </div>
+          <div class="home-grid calc-grid" id="homeCalcGrid"></div>
+        </div>
+
+        <div class="search-empty" id="homeSearchEmpty">
+          No matching catalogs or calculators found. Try a different keyword like <strong>rods</strong>, <strong>TAC</strong>, or <strong>PIP</strong>.
+        </div>
+      </section>
+
+      <!-- RODS -->
+      <section class="page" id="page-rods" data-title="Sucker Rods">
+        <div class="page-header">
+          <p class="eyebrow">Reference library</p>
+          <h1>Sucker Rods</h1>
+          <p class="section-sub">Norris D78 &amp; N97 grades &mdash; nominal size, weight per foot, max recommended weight-indicator pull, and dimensional schematics.</p>
+        </div>
+        <p id="rodsStatus" class="meta-line">Loading rods.json&hellip;</p>
+        <div class="tabs-wrap"><div class="tabs" id="rodTabs"></div></div>
+        <div id="rodsGradeContent">
+          <div id="rodsGradeImage"></div>
+          <div class="card">
+            <div class="table-wrap">
+              <table id="rodsTable">
+                <thead>
+                  <tr><th>Size (in)</th><th>Weight (lb/ft)</th><th>Max Pull (lbf)</th></tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <p class="note" id="rodsNote"></p>
+          </div>
+        </div>
+        <div id="rodsExtraContent" style="display:none;"></div>
+      </section>
+
+      <!-- TUBING -->
+      <section class="page" id="page-tubing" data-title="Tubing">
+        <div class="page-header">
+          <p class="eyebrow">Reference library</p>
+          <h1>Tubing</h1>
+          <p class="section-sub">API 5CT N80 EUE 8RD specifications &mdash; 2-7/8&Prime;, 3-1/2&Prime; &amp; 4-1/2&Prime; side-by-side comparison.</p>
+        </div>
+        <p id="tubingStatus" class="meta-line">Loading tubing.json&hellip;</p>
+        <div class="tubing-grid" id="tubingCards"></div>
+      </section>
+
+      <!-- Dynamic reference pages inserted here by buildReferencePages() -->
+
+      <!-- CALC: UNSET DH PUMP -->
+      <section class="page" id="page-calc-unset-pump" data-title="Unseat DH Pump">
+        <div class="page-header">
+          <p class="eyebrow">Engineering calculator</p>
+          <h1>Unseat Downhole Pump</h1>
+          <p class="section-sub">Analyze multi-taper rod strings and K-Bars to determine maximum allowable overpull without rod yield damage.</p>
+        </div>
+
+        <div id="dhpNotReady" class="card stub">
+          <div class="stub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div class="t">Loading rod &amp; tubing data&hellip;</div>
+          <div>Waiting for rods.json and tubing.json to load.</div>
+        </div>
+
+        <div id="dhpForm" style="display:none;">
+          <div class="calc-layout">
+            <div class="calc-inputs-col">
+              <div class="card">
+                <p class="card-label">Rod taper string <span class="card-label-hint">Top to bottom</span></p>
+                <div id="dhpRodRows"></div>
+                <button type="button" class="btn btn-add" id="dhpAddRod">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Taper
+                </button>
+              </div>
+
+              <div class="card">
+                <p class="card-label">K-Bars / sinker bars <span class="card-label-hint">Optional, weight only</span></p>
+                <div id="dhpKbarRows"></div>
+                <button type="button" class="btn btn-add" id="dhpAddKbar">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add K-Bar
+                </button>
+              </div>
+
+              <div class="card">
+                <p class="card-label">Fluid &amp; depth</p>
+                <div class="field-row cols-3">
+                  <div class="field">
+                    <label for="dhpSpGravity">Fluid Sp. Gr.</label>
+                    <input type="number" id="dhpSpGravity" value="1" step="0.01" min="0">
+                  </div>
+                  <div class="field">
+                    <label for="dhpDepthSN">Depth S.N. (ft)</label>
+                    <input type="number" id="dhpDepthSN" step="1" min="0" placeholder="0">
+                  </div>
+                  <div class="field">
+                    <label for="dhpTbgSize">Tubing Size</label>
+                    <select id="dhpTbgSize"></select>
+                  </div>
+                </div>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="dhpCalcBtn">Calculate</button>
+                <button type="button" class="btn btn-secondary" id="dhpResetBtn">Reset</button>
+              </div>
+            </div>
+
+            <div class="calc-results-col">
+              <div id="dhpError"></div>
+              <div id="dhpResults">
+                <div class="result-empty">Enter rod counts and fluid properties, then click <strong>Calculate</strong> to view allowable tension and per-taper breakdowns.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALC: UNSET TAC -->
+      <section class="page" id="page-calc-unset-tac" data-title="Unseat TAC">
+        <div class="page-header">
+          <p class="eyebrow">Engineering calculator</p>
+          <h1>Unseat TAC</h1>
+          <p class="section-sub">Net axial force at the TAC and surface tension needed for clean release by rotation (slip-type TAC with open bore communication).</p>
+        </div>
+
+        <div id="tacNotReady" class="card stub">
+          <div class="stub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div class="t">Loading rod &amp; tubing data&hellip;</div>
+          <div>Waiting for rods.json and tubing.json to load.</div>
+        </div>
+
+        <div id="tacForm" style="display:none;">
+          <div class="calc-layout">
+            <div class="calc-inputs-col">
+              <div class="card">
+                <p class="card-label">Tubing &amp; fluid</p>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="tacTbgSize">Tubing Size</label>
+                    <select id="tacTbgSize"></select>
+                  </div>
+                  <div class="field">
+                    <label for="tacTestResult">TBG Test Result</label>
+                    <select id="tacTestResult">
+                      <option value="hold">Hold</option>
+                      <option value="leak">Leak</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="tacFluidSg">Fluid Sp. Gravity</label>
+                  <input type="number" id="tacFluidSg" value="1" step="0.01" min="0">
+                </div>
+                <p class="note">One fluid gravity applies across the well &mdash; tubing and annulus fluid are connected.</p>
+              </div>
+
+              <div class="card">
+                <p class="card-label">Depths &amp; overpull</p>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="tacNlapDepth">NLAP Depth (ft)</label>
+                    <input type="number" id="tacNlapDepth" step="1" min="0" placeholder="0">
+                  </div>
+                  <div class="field">
+                    <label for="tacDepth">TAC Setting Depth (ft)</label>
+                    <input type="number" id="tacDepth" step="1" min="0" placeholder="0">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="tacOverpull">Overpull (lb)</label>
+                    <input type="number" id="tacOverpull" step="100" min="0" placeholder="0">
+                  </div>
+                  <div class="field">
+                    <label for="tacFluidHeight">Column Height Override (ft)</label>
+                    <input type="number" id="tacFluidHeight" step="1" min="0" placeholder="Auto">
+                  </div>
+                </div>
+                <p class="note">Leave override blank to auto-calculate: <strong>Hold</strong> uses full column to TAC depth; <strong>Leak</strong> uses column from NLAP down to TAC depth.</p>
+              </div>
+
+              <div class="card">
+                <p class="card-label">Remaining rods in well</p>
+                <div id="tacRodRows"></div>
+                <button type="button" class="btn btn-add" id="tacAddRod">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                  Add Rod Line
+                </button>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="tacCalcBtn">Calculate</button>
+                <button type="button" class="btn btn-secondary" id="tacResetBtn">Reset</button>
+              </div>
+            </div>
+
+            <div class="calc-results-col">
+              <div id="tacError"></div>
+              <div id="tacResults">
+                <div class="result-empty">Enter tubing, fluid level, and TAC depth details, then click <strong>Calculate</strong> to see the force balance and tubing movement.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALC: TAC OVERPULL -->
+      <section class="page" id="page-calc-tac-overpull" data-title="TAC Overpull">
+        <div class="page-header">
+          <p class="eyebrow">Engineering calculator</p>
+          <h1>TAC Overpull</h1>
+          <p class="section-sub">Compare pickup tension before setting the TAC using Baker, Don-Nan, and Weatherford (WFD) methods side by side.</p>
+        </div>
+
+        <div id="tacOverpullNotReady" class="card stub">
+          <div class="stub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div class="t">Loading tubing data&hellip;</div>
+          <div>Waiting for tubing.json to load.</div>
+        </div>
+
+        <div id="tacOverpullForm" style="display:none;">
+          <div class="calc-layout">
+            <div class="calc-inputs-col">
+              <div class="card">
+                <p class="card-label">Tubing &amp; fluid levels <span class="card-label-hint">Shared across all 3 methods</span></p>
+                <div class="field" style="margin-bottom:0.75rem;">
+                  <label for="topTbgSize">Tubing Size</label>
+                  <select id="topTbgSize"></select>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="topX1">Install Fluid Level, X1 (ft)</label>
+                    <input type="number" id="topX1" step="1" min="0" placeholder="0">
+                  </div>
+                  <div class="field">
+                    <label for="topX2">Operating Fluid Level, X2 (ft)</label>
+                    <input type="number" id="topX2" step="1" min="0" placeholder="0">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="topSurfaceTemp">Surface Fluid Temp, T1 (&deg;F)</label>
+                    <input type="number" id="topSurfaceTemp" step="1" placeholder="0">
+                  </div>
+                  <div class="field">
+                    <label for="topYearlyTemp">Yearly Mean Temp, T2 (&deg;F)</label>
+                    <input type="number" id="topYearlyTemp" step="1" placeholder="0">
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <p class="card-label">Baker &amp; Don-Nan parameters</p>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="topFluidGradient">Fluid Gradient (psi/ft)</label>
+                    <input type="number" id="topFluidGradient" value="0.4" step="0.01" min="0">
+                  </div>
+                  <div class="field">
+                    <label for="topPumpDepth">Pump Depth, L (ft)</label>
+                    <input type="number" id="topPumpDepth" step="1" min="0" placeholder="0">
+                  </div>
+                </div>
+                <div class="field-row">
+                  <div class="field">
+                    <label for="topGasPressure">Gas Pressure in CSG, PO (psi)</label>
+                    <input type="number" id="topGasPressure" value="0" step="1" min="0">
+                  </div>
+                  <div class="field">
+                    <label for="topTacDepth">TAC Depth (ft)</label>
+                    <input type="number" id="topTacDepth" step="1" min="0" placeholder="0">
+                  </div>
+                </div>
+                <p class="note">Don-Nan derives remaining values from the shared inputs above. WFD reads fixed field charts &mdash; out-of-range inputs affect only WFD.</p>
+              </div>
+
+              <div class="btn-row">
+                <button type="button" class="btn btn-primary" id="topCalcBtn">Calculate All 3 Methods</button>
+                <button type="button" class="btn btn-secondary" id="topResetBtn">Reset</button>
+              </div>
+            </div>
+
+            <div class="calc-results-col">
+              <div id="topError"></div>
+              <div id="topResults">
+                <div class="result-empty">Fill in tubing, fluid level, and temperature inputs, then click <strong>Calculate All 3 Methods</strong> to compare Baker, Don-Nan, and WFD pickup tensions.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALC: CAPACITY HELPERS -->
+      <section class="page" id="page-calc-capacity" data-title="Field Calculators">
+        <div class="page-header">
+          <p class="eyebrow">Engineering calculator</p>
+          <h1>Field Calculators</h1>
+          <p class="section-sub">Quick wellsite calculations for tubing volume, annulus volume, pump displacement, and pump intake pressure (PIP).</p>
+        </div>
+
+        <div id="capacityNotReady" class="card stub">
+          <div class="stub-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+          <div class="t">Loading tubing data&hellip;</div>
+          <div>Waiting for tubing.json to load.</div>
+        </div>
+
+        <div id="capacityFormWrap" style="display:none;">
+          <div class="tabs-wrap"><div class="tabs" id="capacityTabs"></div></div>
+
+          <!-- TBG Capacity -->
+          <div class="cap-panel" id="capPanel-tbg">
+            <div class="calc-layout">
+              <div class="calc-inputs-col">
+                <div class="card">
+                  <p class="card-label">Tubing capacity</p>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="capTbgSize">Tubing Size</label>
+                      <select id="capTbgSize"></select>
+                    </div>
+                    <div class="field">
+                      <label for="capTbgDepth">Depth (ft)</label>
+                      <input type="number" id="capTbgDepth" step="1" min="0" placeholder="0">
+                    </div>
+                  </div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" id="capTbgCalcBtn">Calculate</button>
+                </div>
+              </div>
+              <div class="calc-results-col">
+                <div id="capTbgError"></div>
+                <div id="capTbgResults"><div class="result-empty">Select tubing size and depth to compute internal volume in barrels.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Annulus Capacity -->
+          <div class="cap-panel" id="capPanel-annulus" style="display:none;">
+            <div class="calc-layout">
+              <div class="calc-inputs-col">
+                <div class="card">
+                  <p class="card-label">Annulus capacity</p>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="capCsgSize">Casing Size</label>
+                      <select id="capCsgSize"></select>
+                    </div>
+                    <div class="field">
+                      <label for="capAnnTbgSize">Tubing Size</label>
+                      <select id="capAnnTbgSize"></select>
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="capCsgWeight">Casing Weight (lb/ft)</label>
+                      <select id="capCsgWeight"></select>
+                    </div>
+                    <div class="field">
+                      <label for="capAnnDepth">Depth (ft)</label>
+                      <input type="number" id="capAnnDepth" step="1" min="0" placeholder="0">
+                    </div>
+                  </div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" id="capAnnCalcBtn">Calculate</button>
+                </div>
+              </div>
+              <div class="calc-results-col">
+                <div id="capAnnError"></div>
+                <div id="capAnnResults"><div class="result-empty">Choose casing and tubing combination with depth to compute annular volume.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pump Displacement -->
+          <div class="cap-panel" id="capPanel-pd" style="display:none;">
+            <div class="calc-layout">
+              <div class="calc-inputs-col">
+                <div class="card">
+                  <p class="card-label">Pump displacement</p>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="capStrokeLength">Stroke Length (in)</label>
+                      <input type="number" id="capStrokeLength" step="1" min="0" placeholder="0">
+                    </div>
+                    <div class="field">
+                      <label for="capSpm">SPM</label>
+                      <input type="number" id="capSpm" step="0.1" min="0" placeholder="0">
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="capPlungerSize">Plunger Size (in)</label>
+                      <input type="number" id="capPlungerSize" step="0.01" min="0" placeholder="0">
+                    </div>
+                    <div class="field">
+                      <label for="capPumpEff">Pump Efficiency (0&ndash;1)</label>
+                      <input type="number" id="capPumpEff" value="0.8" step="0.01" min="0" max="1">
+                    </div>
+                  </div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" id="capPdCalcBtn">Calculate</button>
+                </div>
+              </div>
+              <div class="calc-results-col">
+                <div id="capPdError"></div>
+                <div id="capPdResults"><div class="result-empty">Enter stroke length, SPM, plunger diameter, and efficiency to compute expected daily rate.</div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PIP -->
+          <div class="cap-panel" id="capPanel-pip" style="display:none;">
+            <div class="calc-layout">
+              <div class="calc-inputs-col">
+                <div class="card">
+                  <p class="card-label">Pump intake pressure (PIP)</p>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="capNlap">NLAP (ft)</label>
+                      <input type="number" id="capNlap" step="1" min="0" placeholder="0">
+                    </div>
+                    <div class="field">
+                      <label for="capWaterCut">Water Cut (0&ndash;1)</label>
+                      <input type="number" id="capWaterCut" step="0.01" min="0" max="1" placeholder="0">
+                    </div>
+                  </div>
+                  <div class="field-row">
+                    <div class="field">
+                      <label for="capOilGradient">Oil Gradient (psi/ft)</label>
+                      <input type="number" id="capOilGradient" step="0.001" min="0" placeholder="0">
+                    </div>
+                    <div class="field">
+                      <label for="capWaterGradient">Water Gradient (psi/ft)</label>
+                      <input type="number" id="capWaterGradient" value="0.433" step="0.001" min="0">
+                    </div>
+                  </div>
+                </div>
+                <div class="btn-row">
+                  <button type="button" class="btn btn-primary" id="capPipCalcBtn">Calculate</button>
+                </div>
+              </div>
+              <div class="calc-results-col">
+                <div id="capPipError"></div>
+                <div id="capPipResults"><div class="result-empty">Enter NLAP, water cut, and fluid gradients to compute hydrostatic pump intake pressure.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <div>
+          <span class="dev-line">Developed by Gamal Salama</span>
+          <span aria-hidden="true"> &middot; </span>
+          <span id="appVersionLine"></span>
+        </div>
+        <div class="contact-row">
+          <a href="mailto:gamal.salama86@gmail.com">gamal.salama86@gmail.com</a>
+          <a href="https://wa.me/201289630938" target="_blank" rel="noopener">WhatsApp: +20 128 963 0938</a>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION -->
+  <nav class="bottom-nav" aria-label="Quick navigation">
+    <button class="bnav-btn" type="button" data-bnav="home">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="bnav-btn" type="button" data-bnav="rods">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="20" rx="2"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="9" y1="16" x2="15" y2="16"/></svg>
+      <span>Rods</span>
+    </button>
+    <button class="bnav-btn" type="button" data-bnav="calc-unset-pump">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>
+      <span>Calcs</span>
+    </button>
+    <button class="bnav-btn" type="button" id="bnavMore">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <span>Menu</span>
+    </button>
+  </nav>
+
 </div>
 
-<div class="scrim" id="scrim"></div>
-<nav class="drawer" id="drawer">
-  <div class="drawer-head">
-    <div class="tt">Rod Pump Handbook</div>
-    <div class="ts">Sucker Rod Pumping Systems</div>
-  </div>
-  <div class="drawer-body" id="drawerBody">
-    <button class="drawer-link" data-page="home"><span class="dot"></span>Home</button>
-
-    <div class="drawer-group-label">Reference</div>
-    <button class="drawer-link" data-page="rods"><span class="dot"></span>Rods</button>
-    <button class="drawer-link" data-page="tubing"><span class="dot"></span>Tubing</button>
-    <div id="referenceDrawerLinks"></div>
-
-    <div class="drawer-group-label">Calculators</div>
-    <button class="drawer-link" data-page="calc-unset-pump"><span class="dot"></span>Unseat DH Pump</button>
-    <button class="drawer-link" data-page="calc-unset-tac"><span class="dot"></span>Unseat TAC</button>
-    <button class="drawer-link" data-page="calc-tac-overpull"><span class="dot"></span>TAC Overpull</button>
-    <button class="drawer-link" data-page="calc-capacity"><span class="dot"></span>Field Calculators</button>
-  </div>
-</nav>
-
-<main>
-
-  <!-- HOME -->
-  <section class="page active" id="page-home" data-title="Rod Pump Handbook">
-    <p class="eyebrow">Field Reference</p>
-    <h1>Rod Pump Handbook</h1>
-    <p class="section-sub">Reference data and calculators for sucker-rod pumping operations.</p>
-    <div class="home-grid" id="homeGrid"></div>
-  </section>
-
-  <!-- RODS -->
-  <section class="page" id="page-rods" data-title="Sucker Rods">
-    <p class="eyebrow">Reference</p>
-    <h1>Sucker Rods</h1>
-    <p class="section-sub">Norris D78 &amp; N97 &mdash; size, weight, and max recommended weight-indicator pull.</p>
-    <div id="rodsStatus" class="status"><span class="dot"></span><span>Loading rods.json&hellip;</span></div>
-    <div class="tabs" id="rodTabs"></div>
-    <div id="rodsGradeContent">
-      <div id="rodsGradeImage"></div>
-      <div class="card">
-        <div class="table-wrap">
-          <table id="rodsTable">
-            <thead>
-              <tr><th>Size (in)</th><th>Weight (lb/ft)</th><th>Max Pull (lbf)</th></tr>
-            </thead>
-            <tbody></tbody>
-          </table>
-        </div>
-        <p class="note" id="rodsNote"></p>
-      </div>
-    </div>
-    <div id="rodsExtraContent" style="display:none;"></div>
-  </section>
-
-  <!-- TUBING -->
-  <section class="page" id="page-tubing" data-title="Tubing">
-    <p class="eyebrow">Reference</p>
-    <h1>Tubing</h1>
-    <p class="section-sub">2-7/8" &amp; 3-1/2" &mdash; N80, EUE 8RD.</p>
-    <div id="tubingStatus" class="status"><span class="dot"></span><span>Loading tubing.json&hellip;</span></div>
-    <div id="tubingCards"></div>
-  </section>
-
-  <!-- Reference pages beyond Rods/Tubing (Surface Unit, TAC, Seating
-       Nipple, Fishing Tools, and any future additions) are generated
-       at startup from the REFERENCE_PAGES list in the script below —
-       see buildReferencePages(). No static markup needed here; this
-       comment marks where they get inserted in the DOM. -->
-
-  <!-- CALC: UNSET DH PUMP -->
-  <section class="page" id="page-calc-unset-pump" data-title="Unseat DH Pump">
-    <p class="eyebrow">Calculator</p>
-    <h1>Unseat Downhole Pump</h1>
-    <p class="section-sub">Max allowable overpull to unseat the pump without rod damage.</p>
-
-    <div id="dhpNotReady" class="card stub">
-      <span class="ic">&#8987;</span>
-      <div class="t">Loading rod &amp; tubing data&hellip;</div>
-      <div>The calculator needs rods.json and tubing.json to be loaded first.</div>
-    </div>
-
-    <div id="dhpForm" style="display:none;">
-      <div class="card">
-        <p class="card-label">Rod Taper String (top to bottom)</p>
-        <div id="dhpRodRows"></div>
-        <button type="button" class="btn btn-add" id="dhpAddRod">+ Add Taper</button>
-      </div>
-
-      <div class="card">
-        <p class="card-label">K-Bars / Sinker Bars <span style="text-transform:none;font-weight:400;">(optional, weight only)</span></p>
-        <div id="dhpKbarRows"></div>
-        <button type="button" class="btn btn-add" id="dhpAddKbar">+ Add K-Bar</button>
-      </div>
-
-      <div class="card">
-        <p class="card-label">Fluid &amp; Depth</p>
-        <div class="field-row cols-3">
-          <div class="field">
-            <label for="dhpSpGravity">Fluid SP.GR</label>
-            <input type="number" id="dhpSpGravity" value="1" step="0.01" min="0">
-          </div>
-          <div class="field">
-            <label for="dhpDepthSN">Depth S.N. (ft)</label>
-            <input type="number" id="dhpDepthSN" step="1" min="0">
-          </div>
-          <div class="field">
-            <label for="dhpTbgSize">Tubing Size</label>
-            <select id="dhpTbgSize"></select>
-          </div>
-        </div>
-      </div>
-
-      <button type="button" class="btn btn-primary" id="dhpCalcBtn">Calculate</button>
-
-      <div id="dhpError"></div>
-      <div id="dhpResults"></div>
-    </div>
-  </section>
-
-  <!-- CALC: UNSET TAC -->
-  <section class="page" id="page-calc-unset-tac" data-title="Unseat TAC">
-    <p class="eyebrow">Calculator</p>
-    <h1>Unseat TAC</h1>
-    <p class="section-sub">Net force at the TAC &amp; tension needed for clean release by rotation &mdash; slip-type TAC with open bore communication (single well fluid throughout).</p>
-
-    <div id="tacNotReady" class="card stub">
-      <span class="ic">&#8987;</span>
-      <div class="t">Loading rod &amp; tubing data&hellip;</div>
-      <div>The calculator needs rods.json and tubing.json to be loaded first.</div>
-    </div>
-
-    <div id="tacForm" style="display:none;">
-      <div class="card">
-        <p class="card-label">Tubing &amp; Fluid</p>
-        <div class="field-row">
-          <div class="field">
-            <label for="tacTbgSize">Tubing Size</label>
-            <select id="tacTbgSize"></select>
-          </div>
-          <div class="field">
-            <label for="tacTestResult">TBG Test Result</label>
-            <select id="tacTestResult">
-              <option value="hold">Hold</option>
-              <option value="leak">Leak</option>
-            </select>
-          </div>
-        </div>
-        <div class="field">
-          <label for="tacFluidSg">Fluid Sp. Gravity</label>
-          <input type="number" id="tacFluidSg" value="1" step="0.01" min="0">
-        </div>
-        <p class="note">One fluid gravity for the whole well &mdash; tubing and annulus fluid are connected.</p>
-      </div>
-
-      <div class="card">
-        <p class="card-label">Internal Fluid Column <span style="text-transform:none;font-weight:400;">(optional override)</span></p>
-        <div class="field">
-          <label for="tacFluidHeight">Column Height (ft) &mdash; leave blank to auto-calculate</label>
-          <input type="number" id="tacFluidHeight" step="1" min="0" placeholder="auto">
-        </div>
-        <p class="note">If left blank, this is derived from the TBG Test Result: <strong>Hold</strong> &rarr; full column down to TAC depth. <strong>Leak</strong> &rarr; column runs from NLAP depth down to TAC depth only. Enter a value here only to override with a fresher field-measured level.</p>
-      </div>
-
-      <div class="card">
-        <p class="card-label">NLAP <span style="text-transform:none;font-weight:400;">(Net Liquid Above Pump &mdash; annulus fluid level)</span></p>
-        <div class="field">
-          <label for="tacNlapDepth">NLAP Depth (ft)</label>
-          <input type="number" id="tacNlapDepth" step="1" min="0">
-        </div>
-      </div>
-
-      <div class="card">
-        <p class="card-label">TAC Depth</p>
-        <div class="field-row">
-          <div class="field">
-            <label for="tacDepth">TAC Setting Depth (ft)</label>
-            <input type="number" id="tacDepth" step="1" min="0">
-          </div>
-          <div class="field">
-            <label for="tacOverpull">Overpull (lb)</label>
-            <input type="number" id="tacOverpull" step="100" min="0">
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <p class="card-label">Remaining Rods in Well</p>
-        <div id="tacRodRows"></div>
-        <button type="button" class="btn btn-add" id="tacAddRod">+ Add Rod Line</button>
-      </div>
-
-      <button type="button" class="btn btn-primary" id="tacCalcBtn">Calculate</button>
-
-      <div id="tacError"></div>
-      <div id="tacResults"></div>
-    </div>
-  </section>
-
-  <!-- CALC: TAC OVERPULL -->
-  <section class="page" id="page-calc-tac-overpull" data-title="TAC Overpull">
-    <p class="eyebrow">Calculator</p>
-    <h1>TAC Overpull</h1>
-    <p class="section-sub">Pickup tension before setting the TAC, by three independent methods (Baker, Don-Nan, WFD) shown side by side for comparison.</p>
-
-    <div id="tacOverpullNotReady" class="card stub">
-      <span class="ic">&#8987;</span>
-      <div class="t">Loading tubing data&hellip;</div>
-      <div>The calculator needs tubing.json to be loaded first.</div>
-    </div>
-
-    <div id="tacOverpullForm" style="display:none;">
-      <div class="card">
-        <p class="card-label">Tubing &amp; Fluid Levels <span style="text-transform:none;font-weight:400;">(shared by all 3 methods)</span></p>
-        <div class="field">
-          <label for="topTbgSize">Tubing Size</label>
-          <select id="topTbgSize"></select>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="topX1">Install Fluid Level, X1 (ft)</label>
-            <input type="number" id="topX1" step="1" min="0">
-          </div>
-          <div class="field">
-            <label for="topX2">Operating Fluid Level, X2 (ft)</label>
-            <input type="number" id="topX2" step="1" min="0">
-          </div>
-        </div>
-        <div class="field-row">
-          <div class="field">
-            <label for="topSurfaceTemp">Surface Fluid Temp, T1 (&deg;F)</label>
-            <input type="number" id="topSurfaceTemp" step="1">
-          </div>
-          <div class="field">
-            <label for="topYearlyTemp">Yearly Mean Temp, T2 (&deg;F)</label>
-            <input type="number" id="topYearlyTemp" step="1">
-          </div>
-        </div>
-      </div>
-
-      <div class="card">
-        <p class="card-label">Baker Method Inputs</p>
-        <div class="field-row">
-          <div class="field">
-            <label for="topFluidGradient">Fluid Gradient (psi/ft)</label>
-            <input type="number" id="topFluidGradient" value="0.4" step="0.01" min="0">
-          </div>
-          <div class="field">
-            <label for="topPumpDepth">Pump Depth, L (ft)</label>
-            <input type="number" id="topPumpDepth" step="1" min="0">
-          </div>
-        </div>
-        <div class="field">
-          <label for="topGasPressure">Gas Pressure in CSG, PO (psi)</label>
-          <input type="number" id="topGasPressure" value="0" step="1" min="0">
-        </div>
-      </div>
-
-      <div class="card">
-        <p class="card-label">Don-Nan Method Inputs</p>
-        <div class="field">
-          <label for="topTacDepth">TAC Depth (ft)</label>
-          <input type="number" id="topTacDepth" step="1" min="0">
-        </div>
-        <p class="note">Everything else Don-Nan needs is derived automatically from the Baker inputs above: Specific Gravity = Fluid Gradient, Net Liquid Above Install = Pump Depth &minus; Install Fluid Level, Operating Fluid Above Pump = Pump Depth &minus; Operating Fluid Level, PSN Depth = Pump Depth.</p>
-      </div>
-
-      <p class="note">WFD Method uses only the shared fields above (no extra inputs) &mdash; it reads off fixed field charts, so a fluid level or temperature difference outside the chart's tabulated range will show as "out of range" instead of a number, without affecting the other two methods.</p>
-
-      <button type="button" class="btn btn-primary" id="topCalcBtn">Calculate All 3 Methods</button>
-
-      <div id="topError"></div>
-      <div id="topResults"></div>
-    </div>
-  </section>
-
-  <!-- CALC: CAPACITY HELPERS -->
-  <section class="page" id="page-calc-capacity" data-title="Field Calculators">
-    <p class="eyebrow">Calculator</p>
-    <h1>Field Calculators</h1>
-    <p class="section-sub">Four field helper calcs: tubing capacity, annulus capacity, pump displacement, and pump intake pressure (PIP).</p>
-
-    <div id="capacityNotReady" class="card stub">
-      <span class="ic">&#8987;</span>
-      <div class="t">Loading tubing data&hellip;</div>
-      <div>The calculator needs tubing.json to be loaded first.</div>
-    </div>
-
-    <div id="capacityFormWrap" style="display:none;">
-      <div class="tabs" id="capacityTabs"></div>
-
-      <!-- TBG Capacity -->
-      <div class="cap-panel" id="capPanel-tbg">
-        <div class="card">
-          <p class="card-label">Tubing Capacity</p>
-          <div class="field">
-            <label for="capTbgSize">Tubing Size</label>
-            <select id="capTbgSize"></select>
-          </div>
-          <div class="field">
-            <label for="capTbgDepth">Depth (ft)</label>
-            <input type="number" id="capTbgDepth" step="1" min="0">
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary" id="capTbgCalcBtn">Calculate</button>
-        <div id="capTbgError"></div>
-        <div id="capTbgResults"></div>
-      </div>
-
-      <!-- Annulus Capacity -->
-      <div class="cap-panel" id="capPanel-annulus" style="display:none;">
-        <div class="card">
-          <p class="card-label">Annulus Capacity</p>
-          <div class="field-row">
-            <div class="field">
-              <label for="capCsgSize">Casing Size</label>
-              <select id="capCsgSize"></select>
-            </div>
-            <div class="field">
-              <label for="capAnnTbgSize">Tubing Size</label>
-              <select id="capAnnTbgSize"></select>
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="capCsgWeight">Casing Weight (lb/ft)</label>
-              <select id="capCsgWeight"></select>
-            </div>
-            <div class="field">
-              <label for="capAnnDepth">Depth (ft)</label>
-              <input type="number" id="capAnnDepth" step="1" min="0">
-            </div>
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary" id="capAnnCalcBtn">Calculate</button>
-        <div id="capAnnError"></div>
-        <div id="capAnnResults"></div>
-      </div>
-
-      <!-- Pump Displacement -->
-      <div class="cap-panel" id="capPanel-pd" style="display:none;">
-        <div class="card">
-          <p class="card-label">Pump Displacement</p>
-          <div class="field-row">
-            <div class="field">
-              <label for="capStrokeLength">Stroke Length (in)</label>
-              <input type="number" id="capStrokeLength" step="1" min="0">
-            </div>
-            <div class="field">
-              <label for="capSpm">SPM</label>
-              <input type="number" id="capSpm" step="0.1" min="0">
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="capPlungerSize">Plunger Size (in)</label>
-              <input type="number" id="capPlungerSize" step="0.01" min="0">
-            </div>
-            <div class="field">
-              <label for="capPumpEff">Pump Efficiency (0&ndash;1)</label>
-              <input type="number" id="capPumpEff" value="0.8" step="0.01" min="0" max="1">
-            </div>
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary" id="capPdCalcBtn">Calculate</button>
-        <div id="capPdError"></div>
-        <div id="capPdResults"></div>
-      </div>
-
-      <!-- PIP -->
-      <div class="cap-panel" id="capPanel-pip" style="display:none;">
-        <div class="card">
-          <p class="card-label">Pump Intake Pressure (PIP)</p>
-          <div class="field-row">
-            <div class="field">
-              <label for="capNlap">NLAP (ft)</label>
-              <input type="number" id="capNlap" step="1" min="0">
-            </div>
-            <div class="field">
-              <label for="capWaterCut">Water Cut (0&ndash;1)</label>
-              <input type="number" id="capWaterCut" step="0.01" min="0" max="1">
-            </div>
-          </div>
-          <div class="field-row">
-            <div class="field">
-              <label for="capOilGradient">Oil Gradient (psi/ft)</label>
-              <input type="number" id="capOilGradient" step="0.001" min="0">
-            </div>
-            <div class="field">
-              <label for="capWaterGradient">Water Gradient (psi/ft)</label>
-              <input type="number" id="capWaterGradient" value="0.433" step="0.001" min="0">
-            </div>
-          </div>
-        </div>
-        <button type="button" class="btn btn-primary" id="capPipCalcBtn">Calculate</button>
-        <div id="capPipError"></div>
-        <div id="capPipResults"></div>
-      </div>
-    </div>
-  </section>
-
-  <footer class="app-footer">
-    <div class="dev-line">Developed by: Gamal Salama</div>
-    <div class="contact-row">
-      <a href="mailto:gamal.salama86@gmail.com">gamal.salama86@gmail.com</a>
-      <a href="https://wa.me/201289630938" target="_blank" rel="noopener">WhatsApp: +20 128 963 0938</a>
-    </div>
-    <div id="appVersionLine" style="margin-top:.5rem;font-size:.7rem;color:var(--muted);"></div>
-  </footer>
-
-</main>
+<!-- DIAGRAM LIGHTBOX -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Diagram viewer">
+  <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close diagram">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+  </button>
+  <img id="lightboxImg" src="" alt="">
+  <p class="lightbox-caption" id="lightboxCaption"></p>
+</div>
 
 <script type="module">
   'use strict';
 
   /* ---------------------------------------------------------------
-     APP VERSION — bump on any meaningful update
+     APP VERSION & INLINE ICON SET
   --------------------------------------------------------------- */
   const APP_VERSION = '1.2.0';
+
+  const ICONS = {
+    home: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>',
+    rods: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="20" rx="1.5"/><line x1="9" y1="7.5" x2="15" y2="7.5"/><line x1="9" y1="16.5" x2="15" y2="16.5"/></svg>',
+    tubing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="7" ry="2.5"/><path d="M5 5v14c0 1.38 3.13 2.5 7 2.5s7-1.12 7-2.5V5"/><ellipse cx="12" cy="5" rx="3.2" ry="1.1"/></svg>',
+    unit: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M7 20v-8l8-6 4 4v10"/><path d="M4 12l4-5"/><path d="M12 9v11"/></svg>',
+    anchor: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><line x1="12" y1="7.5" x2="12" y2="21"/><path d="M5 14a7 7 0 0 0 14 0"/><line x1="8" y1="10" x2="16" y2="10"/></svg>',
+    nipple: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v5l-2 2v4l2 2v5H6v-5l2-2v-4L6 8V3z"/><line x1="8" y1="12" x2="16" y2="12"/></svg>',
+    fishing: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M12 15a4 4 0 1 1-4 4"/><path d="M9 6h6"/><path d="M10 3h4"/></svg>',
+    depth: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="3" x2="7" y2="21"/><polyline points="4,18 7,21 10,18"/><line x1="13" y1="5" x2="20" y2="5"/><line x1="13" y1="10" x2="18" y2="10"/><line x1="13" y1="15" x2="20" y2="15"/><line x1="13" y1="20" x2="18" y2="20"/></svg>',
+    pump: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v12"/><polyline points="8,6 12,2 16,6"/><rect x="7" y="14" width="10" height="8" rx="1.5"/><line x1="10" y1="18" x2="14" y2="18"/></svg>',
+    compare: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="20" x2="20" y2="20"/><rect x="5" y="10" width="3.5" height="10" rx="0.5"/><rect x="10.25" y="5" width="3.5" height="15" rx="0.5"/><rect x="15.5" y="13" width="3.5" height="7" rx="0.5"/></svg>',
+    calc: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="11" x2="10" y2="11"/><line x1="14" y1="11" x2="16" y2="11"/><line x1="8" y1="15" x2="10" y2="15"/><line x1="14" y1="15" x2="16" y2="15"/><line x1="8" y1="19" x2="16" y2="19"/></svg>',
+    sun: '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="4.22" y1="4.22" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.78" y2="19.78"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/><line x1="4.22" y1="19.78" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.78" y2="4.22"/></svg>',
+    moon: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>',
+    arrowRight: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',
+    close: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+    zoom: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>'
+  };
+
+  function hydrateStaticNavIcons() {
+    document.querySelectorAll('.nav-ic[data-icon]').forEach(slot => {
+      slot.innerHTML = ICONS[slot.dataset.icon] || '';
+      slot.style.display = 'inline-flex';
+      slot.style.alignItems = 'center';
+    });
+  }
 
   /* ---------------------------------------------------------------
      REFERENCE PAGES REGISTRY
   --------------------------------------------------------------- */
   const REFERENCE_PAGES = [
-    { id: 'surface-unit',    label: 'Surface Unit',          icon: '&#9881;',   sub: 'Geometry & types', json: 'surface-unit.json' },
-    { id: 'tac',             label: 'Tubing Anchor Catcher', icon: '&#9875;',   sub: 'Anchor catcher',   json: 'tac.json' },
-    { id: 'seating-nipple',  label: 'Seating Nipple',        icon: '&#9679;',   sub: 'Profiles',         json: 'seating-nipple.json' },
-    { id: 'fishing-tools',   label: 'Fishing Tools',         icon: '&#127907;', sub: 'Types & use',      json: 'fishing-tools.json' },
-    { id: 'pumpSetting-depth', label: 'Pump Depth',          icon: '&#127907;', sub: 'Types & info',     json: 'pumpSetting-depth.json' }
+    { id: 'surface-unit',      label: 'Surface Unit',          iconKey: 'unit',    sub: 'Geometry, setbacks & lift weights', json: 'surface-unit.json' },
+    { id: 'tac',               label: 'Tubing Anchor Catcher', iconKey: 'anchor',  sub: 'Setting, shear & release specs',    json: 'tac.json' },
+    { id: 'seating-nipple',    label: 'Seating Nipple',        iconKey: 'nipple',  sub: 'Profiles & drift dimensions',       json: 'seating-nipple.json' },
+    { id: 'fishing-tools',     label: 'Fishing Tools',         iconKey: 'fishing', sub: 'Overshots, sockets & pull specs',   json: 'fishing-tools.json' },
+    { id: 'pumpSetting-depth', label: 'Pump Depth',            iconKey: 'depth',   sub: 'Placement & gas mitigation',        json: 'pumpSetting-depth.json' }
   ];
 
   /* ---------------------------------------------------------------
@@ -820,14 +2314,15 @@
   --------------------------------------------------------------- */
   (function buildReferencePages() {
     const drawerSlot = document.getElementById('referenceDrawerLinks');
-    const mainEl = document.querySelector('main');
+    const pageInner = document.querySelector('.page-inner');
     const footerEl = document.querySelector('.app-footer');
 
     REFERENCE_PAGES.forEach(rp => {
       const link = document.createElement('button');
+      link.type = 'button';
       link.className = 'drawer-link';
       link.dataset.page = rp.id;
-      link.innerHTML = `<span class="dot"></span>${rp.label}`;
+      link.innerHTML = `${ICONS[rp.iconKey] || ''}<span class="label-text">${rp.label}</span>`;
       drawerSlot.appendChild(link);
 
       const section = document.createElement('section');
@@ -835,19 +2330,22 @@
       section.id = `page-${rp.id}`;
       section.dataset.title = rp.label;
       section.innerHTML =
-        `<p class="eyebrow">Reference</p>` +
-        `<h1>${rp.label}</h1>` +
+        `<div class="page-header">` +
+          `<p class="eyebrow">Reference library</p>` +
+          `<h1>${rp.label}</h1>` +
+        `</div>` +
         `<div id="content-${rp.id}"></div>` +
         `<div class="card stub" id="stub-${rp.id}">` +
-          `<span class="ic">&#9881;</span>` +
-          `<div class="t">Content coming soon</div>` +
-          `<div>Drop a <code>${rp.json}</code> file next to index.html to populate this page automatically.</div>` +
+          `<div class="stub-icon">${ICONS[rp.iconKey] || ICONS.unit}</div>` +
+          `<div class="t">Content unavailable</div>` +
+          `<div>Ensure <code>${rp.json}</code> is deployed next to index.html.</div>` +
         `</div>`;
-      mainEl.insertBefore(section, footerEl);
+      pageInner.insertBefore(section, footerEl);
     });
   })();
 
-  // Version footer
+  hydrateStaticNavIcons();
+
   const versionEl = document.getElementById('appVersionLine');
   if (versionEl) versionEl.textContent = `RodBook v${APP_VERSION}`;
 
@@ -859,13 +2357,18 @@
 
   function applyTheme(dark) {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    if (themeBtn) themeBtn.textContent = dark ? '☀️' : '🌙';
-    try { localStorage.setItem('rbTheme', dark ? 'dark' : 'light'); } catch(e) {}
+    if (themeBtn) {
+      themeBtn.innerHTML = dark ? ICONS.sun : ICONS.moon;
+      themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+    }
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', dark ? '#0B1220' : '#123254');
+    try { localStorage.setItem('rbTheme', dark ? 'dark' : 'light'); } catch (e) {}
   }
 
   (function initTheme() {
     let saved;
-    try { saved = localStorage.getItem('rbTheme'); } catch(e) {}
+    try { saved = localStorage.getItem('rbTheme'); } catch (e) {}
     const dark = saved ? saved === 'dark' : prefersDark.matches;
     applyTheme(dark);
   })();
@@ -878,28 +2381,71 @@
   }
 
   /* ---------------------------------------------------------------
+     DIAGRAM LIGHTBOX
+  --------------------------------------------------------------- */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxCaption = document.getElementById('lightboxCaption');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(src, alt) {
+    lightboxImg.src = src;
+    lightboxImg.alt = alt || '';
+    lightboxCaption.textContent = alt || '';
+    lightbox.classList.add('show');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('show');
+    document.body.style.overflow = '';
+  }
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', e => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && lightbox.classList.contains('show')) closeLightbox();
+  });
+
+  /* ---------------------------------------------------------------
      NAVIGATION
   --------------------------------------------------------------- */
-  const menuBtn   = document.getElementById('menuBtn');
-  const drawer    = document.getElementById('drawer');
-  const scrim     = document.getElementById('scrim');
-  let drawerLinks = document.querySelectorAll('.drawer-link');
-  let pages       = document.querySelectorAll('.page');
+  const menuBtn = document.getElementById('menuBtn');
+  const drawer = document.getElementById('drawer');
+  const drawerClose = document.getElementById('drawerClose');
+  const scrim = document.getElementById('scrim');
+  const topbarCrumb = document.getElementById('topbarCrumb');
+  const bnavButtons = document.querySelectorAll('.bnav-btn[data-bnav]');
+  const bnavMore = document.getElementById('bnavMore');
 
-  function openDrawer()  { drawer.classList.add('show'); scrim.classList.add('show'); menuBtn.classList.add('open'); }
-  function closeDrawer() { drawer.classList.remove('show'); scrim.classList.remove('show'); menuBtn.classList.remove('open'); }
+  function openDrawer() { drawer.classList.add('show'); scrim.classList.add('show'); }
+  function closeDrawer() { drawer.classList.remove('show'); scrim.classList.remove('show'); }
 
   menuBtn.addEventListener('click', () => drawer.classList.contains('show') ? closeDrawer() : openDrawer());
+  drawerClose.addEventListener('click', closeDrawer);
   scrim.addEventListener('click', closeDrawer);
+  bnavMore.addEventListener('click', openDrawer);
 
   function goToPage(id) {
-    pages = document.querySelectorAll('.page');
-    drawerLinks = document.querySelectorAll('.drawer-link');
+    const pages = document.querySelectorAll('.page');
+    const drawerLinks = document.querySelectorAll('.drawer-link');
     pages.forEach(p => p.classList.toggle('active', p.id === `page-${id}`));
     drawerLinks.forEach(l => l.classList.toggle('active', l.dataset.page === id));
+
+    const isCalc = id.startsWith('calc-');
+    bnavButtons.forEach(b => {
+      const target = b.dataset.bnav;
+      const active = (target === 'calc-unset-pump' && isCalc) || target === id;
+      b.classList.toggle('active', active);
+    });
+
     const active = document.getElementById(`page-${id}`);
-    if (active) document.title = `${active.dataset.title || 'Rod Pump Handbook'} — Rod Pump Handbook`;
-    window.scrollTo(0, 0);
+    const title = active ? (active.dataset.title || 'Rod Pump Handbook') : 'Rod Pump Handbook';
+    if (topbarCrumb) topbarCrumb.textContent = title;
+    document.title = id === 'home' ? 'Rod Pump Field Handbook' : `${title} — Rod Pump Field Handbook`;
+    window.scrollTo({ top: 0, behavior: 'auto' });
     closeDrawer();
     if (history.replaceState) history.replaceState(null, '', `#${id}`);
   }
@@ -908,34 +2454,96 @@
     l.addEventListener('click', () => goToPage(l.dataset.page));
   });
 
-  const homeLink = document.getElementById('homeLink');
-  if (homeLink) homeLink.addEventListener('click', () => goToPage('home'));
+  bnavButtons.forEach(b => {
+    b.addEventListener('click', () => goToPage(b.dataset.bnav));
+  });
+
+  document.getElementById('homeLink').addEventListener('click', () => goToPage('home'));
+  document.getElementById('drawerBrand').addEventListener('click', () => goToPage('home'));
+  document.getElementById('heroCalcBtn').addEventListener('click', () => goToPage('calc-unset-pump'));
 
   const startId = (location.hash || '#home').slice(1);
   goToPage(document.getElementById(`page-${startId}`) ? startId : 'home');
 
   /* ---------------------------------------------------------------
-     HOME GRID
+     HOME GRIDS + LIVE SEARCH
   --------------------------------------------------------------- */
-  const homeItems = [
-    { id: 'rods',               icon: '&#128206;', label: 'Rods',              sub: 'D78 / N97 data' },
-    { id: 'tubing',             icon: '&#128279;', label: 'Tubing',            sub: '2-7/8" / 3-1/2"' }
-  ].concat(REFERENCE_PAGES.map(rp => ({ id: rp.id, icon: rp.icon, label: rp.label, sub: rp.sub })))
-   .concat([
-    { id: 'calc-unset-pump',    icon: '&#128736;', label: 'Unseat DH Pump',    sub: 'Max pull calc' },
-    { id: 'calc-unset-tac',     icon: '&#128736;', label: 'Unseat TAC',        sub: 'Release tension' },
-    { id: 'calc-tac-overpull',  icon: '&#128736;', label: 'TAC Overpull',      sub: 'Pickup tension' },
-    { id: 'calc-capacity',      icon: '&#128736;', label: 'Field Calculators', sub: 'Volumes & PIP' }
-  ]);
+  const refItems = [
+    { id: 'rods',   iconKey: 'rods',   label: 'Sucker Rods', sub: 'Norris D78, N97 & dimensions' },
+    { id: 'tubing', iconKey: 'tubing', label: 'Tubing',      sub: '2-7/8", 3-1/2" & 4-1/2" N80' }
+  ].concat(REFERENCE_PAGES.map(rp => ({
+    id: rp.id, iconKey: rp.iconKey, label: rp.label, sub: rp.sub
+  })));
 
-  const homeGrid = document.getElementById('homeGrid');
-  homeItems.forEach(it => {
+  const calcItems = [
+    { id: 'calc-unset-pump',   iconKey: 'pump',    label: 'Unseat DH Pump',    sub: 'Allowable overpull & taper breakdown' },
+    { id: 'calc-unset-tac',    iconKey: 'anchor',  label: 'Unseat TAC',        sub: 'Net axial force & tubing movement' },
+    { id: 'calc-tac-overpull', iconKey: 'compare', label: 'TAC Overpull',      sub: 'Baker, Don-Nan & WFD comparison' },
+    { id: 'calc-capacity',     iconKey: 'calc',    label: 'Field Calculators', sub: 'Tubing, annulus, displacement & PIP' }
+  ];
+
+  const homeRefGrid = document.getElementById('homeRefGrid');
+  const homeCalcGrid = document.getElementById('homeCalcGrid');
+  const homeRefSection = document.getElementById('homeRefSection');
+  const homeCalcSection = document.getElementById('homeCalcSection');
+  const homeRefCount = document.getElementById('homeRefCount');
+  const homeCalcCount = document.getElementById('homeCalcCount');
+  const homeSearchEmpty = document.getElementById('homeSearchEmpty');
+  const homeSearch = document.getElementById('homeSearch');
+  const homeSearchClear = document.getElementById('homeSearchClear');
+
+  function makeHomeCard(item, isCalc) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'home-card';
-    btn.innerHTML = `<span class="ic">${it.icon}</span><span class="lbl">${it.label}</span><span class="sub">${it.sub}</span>`;
-    btn.addEventListener('click', () => goToPage(it.id));
-    homeGrid.appendChild(btn);
+    btn.className = `home-card${isCalc ? ' is-calc' : ''}`;
+    btn.dataset.search = `${item.label} ${item.sub}`.toLowerCase();
+    if (isCalc) {
+      btn.innerHTML =
+        `<span class="card-icon" aria-hidden="true">${ICONS[item.iconKey] || ICONS.calc}</span>` +
+        `<span class="card-body"><span class="lbl">${item.label}</span><span class="sub">${item.sub}</span></span>` +
+        `<span class="arrow-affordance" aria-hidden="true">${ICONS.arrowRight}</span>`;
+    } else {
+      btn.innerHTML =
+        `<div class="home-card-top">` +
+          `<span class="card-icon" aria-hidden="true">${ICONS[item.iconKey] || ICONS.unit}</span>` +
+          `<span class="arrow-affordance" aria-hidden="true">${ICONS.arrowRight}</span>` +
+        `</div>` +
+        `<div><span class="lbl">${item.label}</span><span class="sub">${item.sub}</span></div>`;
+    }
+    btn.addEventListener('click', () => goToPage(item.id));
+    return btn;
+  }
+
+  refItems.forEach(it => homeRefGrid.appendChild(makeHomeCard(it, false)));
+  calcItems.forEach(it => homeCalcGrid.appendChild(makeHomeCard(it, true)));
+
+  function filterHome() {
+    const q = homeSearch.value.trim().toLowerCase();
+    homeSearchClear.classList.toggle('show', q.length > 0);
+    let rCount = 0;
+    let cCount = 0;
+    homeRefGrid.querySelectorAll('.home-card').forEach(card => {
+      const show = !q || card.dataset.search.includes(q);
+      card.style.display = show ? '' : 'none';
+      if (show) rCount++;
+    });
+    homeCalcGrid.querySelectorAll('.home-card').forEach(card => {
+      const show = !q || card.dataset.search.includes(q);
+      card.style.display = show ? '' : 'none';
+      if (show) cCount++;
+    });
+    homeRefSection.style.display = rCount > 0 ? '' : 'none';
+    homeCalcSection.style.display = cCount > 0 ? '' : 'none';
+    homeRefCount.textContent = `${rCount} ${rCount === 1 ? 'catalog' : 'catalogs'}`;
+    homeCalcCount.textContent = `${cCount} ${cCount === 1 ? 'tool' : 'tools'}`;
+    homeSearchEmpty.style.display = (rCount === 0 && cCount === 0) ? 'block' : 'none';
+  }
+
+  homeSearch.addEventListener('input', filterHome);
+  homeSearchClear.addEventListener('click', () => {
+    homeSearch.value = '';
+    filterHome();
+    homeSearch.focus();
   });
 
   /* ---------------------------------------------------------------
@@ -945,7 +2553,7 @@
     const el = document.getElementById(elId);
     if (!el) return;
     el.classList.toggle('err', !ok);
-    el.querySelector('span:last-child').textContent = msg;
+    el.textContent = msg;
   }
 
   /* ---------------------------------------------------------------
@@ -965,8 +2573,8 @@
     wall_thickness_in: 'Wall Thickness (in)', capacity_bbl_ft: 'Capacity (bbl/ft)',
     stretch_coefficient: 'Stretch Coefficient', thread: 'Thread', grade: 'Grade'
   };
-  const humanizeKey  = k => k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
-  const fieldLabel   = k => FIELD_LABELS[k] || humanizeKey(k);
+  const humanizeKey    = k => k.replace(/_/g, ' ').replace(/\b\w/g, c => c.toUpperCase());
+  const fieldLabel     = k => FIELD_LABELS[k] || humanizeKey(k);
   const hiddenFieldsOf = data => (data?._meta?.hidden_fields) || [];
 
   function fmt(n)  { return Number(n).toLocaleString('en-US'); }
@@ -982,6 +2590,12 @@
     if (key === 'weight_lb_ft')    return `${val.toFixed(2)} lb/ft`;
     if (key === 'max_pull_lbf')    return `${fmt(val)} lbf`;
     return val;
+  }
+
+  function scrollResultOnMobile(el) {
+    if (window.innerWidth < 1024 && el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
   }
 
   /* ---------------------------------------------------------------
@@ -1001,7 +2615,10 @@
 
     const imgWrap = document.getElementById('rodsGradeImage');
     imgWrap.innerHTML = '';
-    if (g.image) imgWrap.appendChild(buildImage(g.image, g.name || g.id));
+    if (g.image) {
+      const node = buildImage(g.image, g.name || g.id);
+      if (node) imgWrap.appendChild(node);
+    }
 
     const htr = document.createElement('tr');
     htr.innerHTML = '<th>Size (in)</th>' + cols.map(c => `<th>${fieldLabel(c)}</th>`).join('');
@@ -1067,15 +2684,20 @@
     const wrap = document.getElementById('tubingCards');
     wrap.innerHTML = '';
     const hidden = hiddenFieldsOf(tubingData);
-    const headingKeys = ['size', 'grade', 'weight_lb_ft', 'image'];
+    const headingKeys = ['size', 'grade', 'weight_lb_ft', 'thread', 'image'];
 
     tubingData.sizes.forEach(t => {
       const card = document.createElement('div');
       card.className = 'card';
       if (t.image) card.appendChild(buildImage(t.image, `${t.size}" ${t.grade} tubing`));
-      const heading = document.createElement('h3');
-      heading.textContent = `${t.size}\u2033 \u2014 ${t.grade} \u2014 ${Number(t.weight_lb_ft).toFixed(2)} lb/ft`;
-      card.appendChild(heading);
+
+      const head = document.createElement('div');
+      head.className = 'tubing-head';
+      head.innerHTML =
+        `<div class="tubing-size">${t.size}&Prime;</div>` +
+        `<div class="tubing-meta">${t.grade} &middot; ${t.thread || 'EUE 8RD'} &middot; ${Number(t.weight_lb_ft).toFixed(2)} lb/ft</div>`;
+      card.appendChild(head);
+
       Object.keys(t).forEach(key => {
         if (headingKeys.includes(key) || hidden.includes(key)) return;
         const row = document.createElement('div');
@@ -1088,7 +2710,7 @@
   }
 
   /* ---------------------------------------------------------------
-     DATA LOADING — fetch all three JSON files in parallel
+     DATA LOADING
   --------------------------------------------------------------- */
   async function fetchJSON(file) {
     const r = await fetch(file, { cache: 'no-store' });
@@ -1107,18 +2729,18 @@
       rodsData = rodsResult.value;
       initRodTabs();
       const lu = rodsData._meta?.last_updated;
-      setStatus('rodsStatus', true, `Loaded${lu ? ` (${lu})` : ''}`);
+      setStatus('rodsStatus', true, lu ? `Source: Norris / ChampionX · Updated ${lu}` : 'Source: Norris / ChampionX');
     } else {
-      setStatus('rodsStatus', false, 'Could not load rods.json — make sure it is deployed next to index.html.');
+      setStatus('rodsStatus', false, 'Could not load rods.json — ensure it is deployed next to index.html.');
     }
 
     if (tubingResult.status === 'fulfilled') {
       tubingData = tubingResult.value;
       renderTubing();
       const lu = tubingData._meta?.last_updated;
-      setStatus('tubingStatus', true, `Loaded${lu ? ` (${lu})` : ''}`);
+      setStatus('tubingStatus', true, lu ? `Source: API 5CT · Updated ${lu}` : 'Source: API 5CT');
     } else {
-      setStatus('tubingStatus', false, 'Could not load tubing.json — make sure it is deployed next to index.html.');
+      setStatus('tubingStatus', false, 'Could not load tubing.json — ensure it is deployed next to index.html.');
     }
 
     if (calcResult.status === 'fulfilled') {
@@ -1185,7 +2807,7 @@
   }
 
   /* ---------------------------------------------------------------
-     CALCULATION ENGINES — constants sourced from calcData
+     CALCULATION ENGINES — unchanged formulas
   --------------------------------------------------------------- */
   const C = () => calcData.constants;
 
@@ -1213,13 +2835,12 @@
     return tubingData?.sizes.find(t => t.size === size) ?? null;
   }
 
-  /* --- Pump Loads (Unseat DH Pump) --- */
   function calculatePumpLoads(inputs) {
     const { tapers, kbars = [], spGravity, depthSN, tbgSize } = inputs;
     const ROD_LEN = C().rod_length_ft;
     const BUOY    = C().buoyancy_factor_per_sg;
 
-    if (!tapers?.length) throw new Error('Add at least one rod taper.');
+    if (!tapers?.length) throw new Error('Add at least one rod taper with count greater than 0.');
 
     const rodWeights = tapers.map(t => {
       const se = findRodSize(t.gradeId, t.size);
@@ -1235,8 +2856,8 @@
       return findRodSize(t.gradeId, t.size)?.max_pull_lbf ?? null;
     });
 
-    const buoyancyFactor   = 1 - BUOY * (spGravity || 0);
-    const totalKbarWeight  = kbarWeights.reduce((a, b) => a + b, 0);
+    const buoyancyFactor  = 1 - BUOY * (spGravity || 0);
+    const totalKbarWeight = kbarWeights.reduce((a, b) => a + b, 0);
 
     const ownTensions = tapers.map((t, i) => {
       if (gradeTensions[i] === null) return null;
@@ -1263,8 +2884,8 @@
     };
 
     const tbg = tbgSize !== undefined ? findTubingBySize(tbgSize) : null;
-    const tbgCapacityPerFt  = tbg?.capacity_bbl_ft ?? null;
-    const tbgCapacityTotal  = (tbgCapacityPerFt !== null && depthSN) ? tbgCapacityPerFt * depthSN : null;
+    const tbgCapacityPerFt = tbg?.capacity_bbl_ft ?? null;
+    const tbgCapacityTotal = (tbgCapacityPerFt !== null && depthSN) ? tbgCapacityPerFt * depthSN : null;
 
     return {
       tapers: tapers.map((t, i) => ({
@@ -1278,7 +2899,6 @@
     };
   }
 
-  /* --- Unseat TAC --- */
   function calculateUnseatTAC(inputs) {
     const tbg = findTubingBySize(inputs.tbgSize);
     if (!tbg) throw new Error(`No tubing data for size ${inputs.tbgSize}.`);
@@ -1312,10 +2932,10 @@
     const bRod     = BUOY * inputs.fluidSpGravity * wtRod;
     const overPull = inputs.overpullLb;
     const netForce = wtFluid + wtRod - bTub - bRod - overPull;
-    const netForceDirection   = netForce > 0 ? 'Stretch TBG With:' : 'Compress TBG With:';
-    const tubingMovementIn    = Math.abs((netForce * tbgCof * inputs.tacDepthFt) / 1000000);
-    const tbgWtBuoyed         = inputs.tacDepthFt * tbgWtPerFt - bTub;
-    const tbgCapTotal         = inputs.tacDepthFt * tbgCapPerFt;
+    const netForceDirection = netForce > 0 ? 'Stretch TBG With' : 'Compress TBG With';
+    const tubingMovementIn  = Math.abs((netForce * tbgCof * inputs.tacDepthFt) / 1000000);
+    const tbgWtBuoyed       = inputs.tacDepthFt * tbgWtPerFt - bTub;
+    const tbgCapTotal       = inputs.tacDepthFt * tbgCapPerFt;
 
     return {
       remainingRods: rodLineItems, wtRodInAir,
@@ -1326,17 +2946,16 @@
     };
   }
 
-  /* --- Baker Overpull --- */
   function calculateBakerOverpull(inputs) {
     const tbg = findTubingBySize(inputs.tbgSize);
     if (!tbg) throw new Error(`No tubing data for size ${inputs.tbgSize}.`);
 
-    const PI      = C().baker_pi_approx;
-    const THERM   = C().baker_thermal_coeff_psi_per_f;
+    const PI    = C().baker_pi_approx;
+    const THERM = C().baker_thermal_coeff_psi_per_f;
     const { od_in: tbgOD, tube_id_in: tbgID } = tbg;
 
-    const areaOD   = (PI / 4) * tbgOD * tbgOD;
-    const areaWall = (tbgOD * tbgOD - tbgID * tbgID) * (PI / 4);
+    const areaOD     = (PI / 4) * tbgOD * tbgOD;
+    const areaWall   = (tbgOD * tbgOD - tbgID * tbgID) * (PI / 4);
     const deltaTempF = inputs.surfaceFluidTempF - inputs.yearlyMeanTempF;
 
     const f1Ballooning  = areaOD * inputs.fluidGradientPsiPerFt *
@@ -1352,7 +2971,6 @@
              f1Ballooning, f2Ballooning, f3GasPressure, f4Thermal, pickupLb };
   }
 
-  /* --- Don-Nan Overpull --- */
   function calculateDonNanOverpull(inputs) {
     const tbg = findTubingBySize(inputs.tbgSize);
     if (!tbg) throw new Error(`No tubing data for size ${inputs.tbgSize}.`);
@@ -1372,18 +2990,17 @@
     const tempEffect    = thermalExpansionCoeff * 30e6 *
       (inputs.surfaceFluidTempF - inputs.yearlyMeanTempF) * areaFactor;
     const stretchConstant = 0.4 / areaFactor;
-    const finalForceLb  = pistonEffect + tempEffect - buoyancyForce - balloonEffect;
+    const finalForceLb    = pistonEffect + tempEffect - buoyancyForce - balloonEffect;
 
     return { method:'Don-Nan', tbg:{od:tbgOD,id:tbgID}, thermalExpansionCoeff,
              buoyancyForce, pistonEffect, balloonEffect, tempEffect, stretchConstant, finalForceLb };
   }
 
-  /* --- WFD Overpull --- */
   function mround(number, multiple) { return Math.round(number / multiple) * multiple; }
 
   function lookupChart(xRounded, xAxis, yValues, chartName) {
     const idx = xAxis.indexOf(xRounded);
-    if (idx === -1) throw new Error(`${chartName}: value ${xRounded} is outside the chart's range (${xAxis[0]}-${xAxis[xAxis.length-1]}).`);
+    if (idx === -1) throw new Error(`${chartName}: value ${xRounded} out of range (${xAxis[0]}–${xAxis[xAxis.length-1]})`);
     return yValues[idx];
   }
 
@@ -1400,9 +3017,9 @@
     const installFluidLevelRounded   = mround(inputs.installFluidLevelFt, 500);
     const tempDiffRounded            = mround(inputs.surfaceFluidTempF - inputs.yearlyMeanTempF, 10);
 
-    const chartATempEffect        = lookupChart(tempDiffRounded,            chart.chart_a_x,  sizeRow.chartA, 'Chart A (Temp Effect)');
-    const chartBOperatingFLEffect = lookupChart(operatingFluidLevelRounded, chart.chart_bc_x, sizeRow.chartB, 'Chart B (Operating FL effect)');
-    const chartCInitialFLEffect   = lookupChart(installFluidLevelRounded,   chart.chart_bc_x, sizeRow.chartC, 'Chart C (Initial FL effect)');
+    const chartATempEffect        = lookupChart(tempDiffRounded,            chart.chart_a_x,  sizeRow.chartA, 'Chart A');
+    const chartBOperatingFLEffect = lookupChart(operatingFluidLevelRounded, chart.chart_bc_x, sizeRow.chartB, 'Chart B');
+    const chartCInitialFLEffect   = lookupChart(installFluidLevelRounded,   chart.chart_bc_x, sizeRow.chartC, 'Chart C');
     const totalTensionLb          = chartATempEffect + chartBOperatingFLEffect - chartCInitialFLEffect;
 
     return { method:'WFD', tbg:{od:tbgOD,label:sizeRow.label},
@@ -1412,13 +3029,12 @@
 
   function calculateAllTACOverpulls(inputs) {
     const out = { baker:null, bakerError:null, donNan:null, donNanError:null, wfd:null, wfdError:null };
-    try { out.baker  = calculateBakerOverpull(inputs);   } catch(e) { out.bakerError  = e.message; }
-    try { out.donNan = calculateDonNanOverpull(inputs);  } catch(e) { out.donNanError = e.message; }
-    try { out.wfd    = calculateWfdOverpull(inputs);     } catch(e) { out.wfdError    = e.message; }
+    try { out.baker  = calculateBakerOverpull(inputs);  } catch (e) { out.bakerError  = e.message; }
+    try { out.donNan = calculateDonNanOverpull(inputs); } catch (e) { out.donNanError = e.message; }
+    try { out.wfd    = calculateWfdOverpull(inputs);    } catch (e) { out.wfdError    = e.message; }
     return out;
   }
 
-  /* --- Field Calculators --- */
   function calculateTbgCapacityHelper(inputs) {
     const tbg = findTubingBySize(inputs.tbgSize);
     if (!tbg) throw new Error(`No tubing data for size ${inputs.tbgSize}.`);
@@ -1429,7 +3045,7 @@
   function calculateAnnulusCapacity(inputs) {
     const table = calcData.annulus_capacity;
     const row = table.find(r => r.csgSize === inputs.csgSize && r.tbgSize === inputs.tbgSize && r.csgWeight === inputs.csgWeight);
-    if (!row) throw new Error(`No annulus capacity found for ${inputs.csgSize} CSG x ${inputs.tbgSize} TBG @ ${inputs.csgWeight}#.`);
+    if (!row) throw new Error(`No annulus capacity found for ${inputs.csgSize} CSG × ${inputs.tbgSize} TBG @ ${inputs.csgWeight}#.`);
     const capacityBbl = row.capPerFt * inputs.depthFt;
     return { ...inputs, capPerFt:row.capPerFt, capacityBbl };
   }
@@ -1454,20 +3070,20 @@
   let dhpRodRowCount  = 0;
   let dhpKbarRowCount = 0;
 
-  const dhpSizeOptions  = sel => rodsData.grades[0].sizes
+  const dhpSizeOptions = sel => rodsData.grades[0].sizes
     .map(s => `<option value="${s.size}"${s.size===sel?' selected':''}>${s.size}&Prime;</option>`).join('');
   const dhpGradeOptions = sel => rodsData.grades
     .map(g => `<option value="${g.id}"${g.id===sel?' selected':''}>${g.id}</option>`).join('');
   const dhpKbarSizeOptions = () => (!rodsData.kbars?.length)
     ? '<option value="">No K-Bar data</option>'
     : rodsData.kbars.map(k => `<option value="${k.size}">${k.size}&Prime;</option>`).join('');
-  const dhpTbgOptions   = () => tubingData.sizes
+  const dhpTbgOptions = () => tubingData.sizes
     .map(t => `<option value="${t.size}">${t.size}&Prime; (${t.grade})</option>`).join('');
 
   function mkEl(tag, attrs={}) {
     const e = document.createElement(tag);
     if (attrs.class) e.className = attrs.class;
-    if (attrs.text  !== undefined) e.textContent = attrs.text;
+    if (attrs.text !== undefined) e.textContent = attrs.text;
     return e;
   }
 
@@ -1476,7 +3092,7 @@
     const wrap = mkEl('div', {class:'row-item'});
     wrap.id = `dhpRod${dhpRodRowCount}`;
     wrap.innerHTML =
-      `<button type="button" class="row-remove" aria-label="Remove">&times;</button>` +
+      `<button type="button" class="row-remove" aria-label="Remove taper">${ICONS.close}</button>` +
       `<div class="field-row cols-3">` +
         `<div class="field"><label>Size</label><select class="dhp-size">${dhpSizeOptions(defaults.size)}</select></div>` +
         `<div class="field"><label>Grade</label><select class="dhp-grade">${dhpGradeOptions(defaults.gradeId)}</select></div>` +
@@ -1490,14 +3106,26 @@
     dhpKbarRowCount++;
     const wrap = mkEl('div', {class:'row-item'});
     wrap.innerHTML =
-      `<button type="button" class="row-remove" aria-label="Remove">&times;</button>` +
+      `<button type="button" class="row-remove" aria-label="Remove K-Bar">${ICONS.close}</button>` +
       `<div class="field-row cols-3">` +
         `<div class="field"><label>K-Bar Size</label><select class="kbar-size">${dhpKbarSizeOptions()}</select></div>` +
         `<div class="field"><label>Count</label><input type="number" class="kbar-count" min="0" step="1" value="0"></div>` +
-        `<div class="field"><label>&nbsp;</label><div style="font-size:.72rem;color:var(--muted);padding-top:.5rem;">weight/ft auto</div></div>` +
+        `<div class="field"><label>Weight/ft</label><div class="field-hint">Auto lookup</div></div>` +
       `</div>`;
     wrap.querySelector('.row-remove').addEventListener('click', () => wrap.remove());
     document.getElementById('dhpKbarRows').appendChild(wrap);
+  }
+
+  function resetDhpForm() {
+    document.getElementById('dhpRodRows').innerHTML = '';
+    document.getElementById('dhpKbarRows').innerHTML = '';
+    addDhpRodRow({size:'1',   gradeId:rodsData.grades[0].id, count:0});
+    addDhpRodRow({size:'7/8', gradeId:rodsData.grades[1] ? rodsData.grades[1].id : rodsData.grades[0].id, count:0});
+    addDhpRodRow({size:'3/4', gradeId:rodsData.grades[1] ? rodsData.grades[1].id : rodsData.grades[0].id, count:0});
+    document.getElementById('dhpSpGravity').value = '1';
+    document.getElementById('dhpDepthSN').value = '';
+    document.getElementById('dhpError').innerHTML = '';
+    document.getElementById('dhpResults').innerHTML = '<div class="result-empty">Enter rod counts and fluid properties, then click <strong>Calculate</strong> to view allowable tension and per-taper breakdowns.</div>';
   }
 
   function runDhpCalculation() {
@@ -1515,7 +3143,7 @@
         const size = row.querySelector('.kbar-size').value;
         const wpf  = findKbarWeight(size);
         if (wpf === null) throw new Error(`No weight data for K-Bar size ${size}".`);
-        return { size, weightPerFt:wpf, count:parseFloat(row.querySelector('.kbar-count').value)||0 };
+        return { size, weightPerFt:wpf, count:parseFloat(row.querySelector('.kbar-count').value) || 0 };
       }).filter(k => k.count > 0);
 
       const result = calculatePumpLoads({
@@ -1526,28 +3154,39 @@
       });
 
       const m = result.maxAllowedTensile;
+      const hasCap = result.tbgCapacityTotal !== null;
       let html = `<div class="card result-card"><div class="result-hero">` +
         `<div class="lbl">Max Allowable Overpull (Cond. A)</div>` +
         `<div class="val">${fmtNum(m.condA)} <small>lbf</small></div>` +
         `</div>` +
+        `<div class="key-metrics${hasCap ? '' : ' single'}">` +
+          `<div class="key-metric">` +
+            `<span class="km-lbl">Total Rod String Weight</span>` +
+            `<span class="km-val">${fmtNum(result.totalRodWeight)}<small>lb</small></span>` +
+          `</div>` +
+          (hasCap
+            ? `<div class="key-metric is-accent">` +
+                `<span class="km-lbl">Tubing Capacity to S.N.</span>` +
+                `<span class="km-val">${result.tbgCapacityTotal.toFixed(2)}<small>bbl</small></span>` +
+              `</div>`
+            : '') +
+        `</div>` +
         `<div class="kv"><span class="k">De-rated 90%</span><span class="v">${fmtNum(m.cond90)} lbf</span></div>` +
         `<div class="kv"><span class="k">De-rated 80%</span><span class="v">${fmtNum(m.cond80)} lbf</span></div>` +
-        `<div class="kv"><span class="k">Total Rod String Weight</span><span class="v">${fmtNum(result.totalRodWeight)} lb</span></div>` +
         `<div class="kv"><span class="k">Buoyancy Effect</span><span class="v">${fmtNum(result.buoyancyEffect)} lb</span></div>` +
-        (result.tbgCapacityTotal !== null ? `<div class="kv"><span class="k">Tubing Capacity to S.N.</span><span class="v">${result.tbgCapacityTotal.toFixed(2)} bbl</span></div>` : '') +
         `</div>`;
 
-      html += `<div class="card"><p class="card-label">Per-Taper Breakdown</p><div class="table-wrap"><table>` +
-        `<thead><tr><th>Size</th><th>Grade</th><th>Wt (lb)</th><th>Rating</th><th>Own Tension</th><th>Allow. Tension</th></tr></thead><tbody>` +
+      html += `<div class="card"><p class="card-label">Per-taper breakdown</p><div class="table-wrap"><table>` +
+        `<thead><tr><th>Size</th><th>Grade</th><th>Wt (lb)</th><th>Rating</th><th>Own Tension</th><th>Allow.</th></tr></thead><tbody>` +
         result.tapers.map(t =>
           `<tr><td>${t.size}&Prime;</td><td>${t.gradeId}</td><td>${fmtNum(t.weight)}</td><td>${fmtNum(t.gradeAllowTension)}</td><td>${fmtNum(t.ownTension)}</td><td>${fmtNum(t.currentAllowTension)}</td></tr>`
         ).join('') +
         `</tbody></table></div>` +
-        `<p class="note">Rating = grade\u2019s max pull. Own Tension = Rating &minus; wet weight at/below this taper (incl. K-Bars). Allow. Tension = Own Tension + wet weight above this taper. Headline = min Allow. Tension across all tapers.</p>` +
+        `<p class="note">Rating = grade max pull. Own Tension = Rating &minus; wet weight at/below this taper. Allow. = Own Tension + wet weight above. Headline equals the minimum allowable tension.</p>` +
         `</div>`;
 
       if (result.kbars.length) {
-        html += `<div class="card"><p class="card-label">K-Bar Breakdown</p><div class="table-wrap"><table>` +
+        html += `<div class="card"><p class="card-label">K-Bar breakdown</p><div class="table-wrap"><table>` +
           `<thead><tr><th>Size</th><th>Weight (lb/ft)</th><th>Count</th><th>Wt (lb)</th></tr></thead><tbody>` +
           result.kbars.map(k =>
             `<tr><td>${k.size}&Prime;</td><td>${k.weightPerFt.toFixed(3)}</td><td>${k.count}</td><td>${fmtNum(k.weight)}</td></tr>`
@@ -1556,7 +3195,8 @@
       }
 
       resEl.innerHTML = html;
-    } catch(e) {
+      scrollResultOnMobile(resEl);
+    } catch (e) {
       errEl.innerHTML = `<div class="calc-error">${e.message}</div>`;
     }
   }
@@ -1576,13 +3216,25 @@
     tacRodRowCount++;
     const wrap = mkEl('div', {class:'row-item'});
     wrap.innerHTML =
-      `<button type="button" class="row-remove" aria-label="Remove">&times;</button>` +
+      `<button type="button" class="row-remove" aria-label="Remove rod line">${ICONS.close}</button>` +
       `<div class="field-row">` +
         `<div class="field"><label>Size</label><select class="tac-size">${tacSizeOptions()}</select></div>` +
         `<div class="field"><label>Count</label><input type="number" class="tac-count" min="0" step="1" value="0"></div>` +
       `</div>`;
     wrap.querySelector('.row-remove').addEventListener('click', () => wrap.remove());
     document.getElementById('tacRodRows').appendChild(wrap);
+  }
+
+  function resetTacForm() {
+    document.getElementById('tacRodRows').innerHTML = '';
+    addTacRodRow();
+    document.getElementById('tacFluidSg').value = '1';
+    document.getElementById('tacFluidHeight').value = '';
+    document.getElementById('tacNlapDepth').value = '';
+    document.getElementById('tacDepth').value = '';
+    document.getElementById('tacOverpull').value = '';
+    document.getElementById('tacError').innerHTML = '';
+    document.getElementById('tacResults').innerHTML = '<div class="result-empty">Enter tubing, fluid level, and TAC depth details, then click <strong>Calculate</strong> to see the force balance and tubing movement.</div>';
   }
 
   function runTacCalculation() {
@@ -1597,13 +3249,13 @@
 
       const columnHeightRaw = document.getElementById('tacFluidHeight').value;
       const inputs = {
-        tbgSize:       document.getElementById('tacTbgSize').value,
-        tbgTestResult: document.getElementById('tacTestResult').value,
-        fluidSpGravity:parseFloat(document.getElementById('tacFluidSg').value) || 0,
-        nlapDepthFt:   parseFloat(document.getElementById('tacNlapDepth').value) || 0,
-        tacDepthFt:    parseFloat(document.getElementById('tacDepth').value) || 0,
+        tbgSize:        document.getElementById('tacTbgSize').value,
+        tbgTestResult:  document.getElementById('tacTestResult').value,
+        fluidSpGravity: parseFloat(document.getElementById('tacFluidSg').value) || 0,
+        nlapDepthFt:    parseFloat(document.getElementById('tacNlapDepth').value) || 0,
+        tacDepthFt:     parseFloat(document.getElementById('tacDepth').value) || 0,
         remainingRods,
-        overpullLb:    parseFloat(document.getElementById('tacOverpull').value) || 0
+        overpullLb:     parseFloat(document.getElementById('tacOverpull').value) || 0
       };
       if (columnHeightRaw !== '') inputs.columnHeightFt = parseFloat(columnHeightRaw) || 0;
 
@@ -1614,14 +3266,20 @@
       let html = `<div class="card result-card"><div class="result-hero${heroWarn?' warn':''}">` +
         `<div class="lbl">${f.netForceDirection}</div>` +
         `<div class="val">${fmtNum(Math.abs(f.netForce))} <small>lbf</small></div>` +
+        `<div class="state-tag">${heroWarn ? 'Compression on tubing' : 'Tension on tubing'}</div>` +
         `</div>` +
-        `<div class="kv"><span class="k">Resulting Tubing Movement</span><span class="v">${f.tubingMovementIn.toFixed(3)} in</span></div>` +
+        `<div class="key-metrics single">` +
+          `<div class="key-metric is-accent is-wide">` +
+            `<span class="km-lbl">Resulting Tubing Movement</span>` +
+            `<span class="km-val">${f.tubingMovementIn.toFixed(3)}<small>in</small></span>` +
+          `</div>` +
+        `</div>` +
         `<div class="kv"><span class="k">TBG Wt. Buoyed</span><span class="v">${fmtNum(result.bonus.tbgWtBuoyed)} lb</span></div>` +
         `<div class="kv"><span class="k">TBG Capacity (to TAC depth)</span><span class="v">${result.bonus.tbgCapTotal.toFixed(2)} bbl</span></div>` +
         `</div>`;
 
-      html += `<div class="card"><p class="card-label">Force Breakdown</p>` +
-        `<div class="kv"><span class="k">Internal Fluid Column</span><span class="v">${fmtNum(result.columnHeightFt)} ft${result.columnHeightWasOverridden?' (override)':' (auto)'}</span></div>` +
+      html += `<div class="card"><p class="card-label">Force breakdown</p>` +
+        `<div class="kv"><span class="k">Internal Fluid Column</span><span class="v">${fmtNum(result.columnHeightFt)} ft (${result.columnHeightWasOverridden?'override':'auto'})</span></div>` +
         `<div class="kv"><span class="k">Wt. Fluid</span><span class="v">${fmtNum(f.wtFluid)} lbf</span></div>` +
         `<div class="kv"><span class="k">B. Tub (buoyancy)</span><span class="v">${fmtNum(f.bTub)} lbf</span></div>` +
         `<div class="kv"><span class="k">Wt. Rod</span><span class="v">${fmtNum(f.wtRod)} lbf</span></div>` +
@@ -1630,7 +3288,8 @@
         `</div>`;
 
       resEl.innerHTML = html;
-    } catch(e) {
+      scrollResultOnMobile(resEl);
+    } catch (e) {
       errEl.innerHTML = `<div class="calc-error">${e.message}</div>`;
     }
   }
@@ -1641,11 +3300,21 @@
   const topTbgOptions = () => tubingData.sizes
     .map(t => `<option value="${t.size}">${t.size}&Prime; (${t.grade})</option>`).join('');
 
-  function methodResultRow(label, value, errorMsg) {
+  function compareBox(label, value, errorMsg) {
     if (errorMsg) {
-      return `<div class="kv"><span class="k">${label}</span><span class="v" style="color:var(--warn);font-size:.78rem;">${errorMsg}</span></div>`;
+      return `<div class="compare-box is-err"><div class="m-name">${label}</div><div class="m-val">Out of range</div></div>`;
     }
-    return `<div class="kv"><span class="k">${label}</span><span class="v">${fmtNum(Math.round(value))} lbf</span></div>`;
+    return `<div class="compare-box"><div class="m-name">${label}</div><div class="m-val">${fmtNum(Math.round(value))} <span class="m-unit">lbf</span></div></div>`;
+  }
+
+  function resetTopForm() {
+    ['topX1','topX2','topSurfaceTemp','topYearlyTemp','topPumpDepth','topTacDepth'].forEach(id => {
+      document.getElementById(id).value = '';
+    });
+    document.getElementById('topFluidGradient').value = '0.4';
+    document.getElementById('topGasPressure').value = '0';
+    document.getElementById('topError').innerHTML = '';
+    document.getElementById('topResults').innerHTML = '<div class="result-empty">Fill in tubing, fluid level, and temperature inputs, then click <strong>Calculate All 3 Methods</strong> to compare Baker, Don-Nan, and WFD pickup tensions.</div>';
   }
 
   function runTacOverpullCalculation() {
@@ -1674,15 +3343,18 @@
 
       const all = calculateAllTACOverpulls(sharedInputs);
 
-      let html = `<div class="card result-card"><p class="card-label">Comparison &mdash; All 3 Methods</p>` +
-        methodResultRow('Baker &mdash; Pickup',         all.baker  ? all.baker.pickupLb    : null, all.bakerError) +
-        methodResultRow('Don-Nan &mdash; Final Force',  all.donNan ? all.donNan.finalForceLb : null, all.donNanError) +
-        methodResultRow('WFD &mdash; Total Tension',    all.wfd    ? all.wfd.totalTensionLb  : null, all.wfdError) +
+      let html = `<div class="card result-card"><p class="card-label">Pickup tension comparison</p>` +
+        `<div class="compare-strip">` +
+          compareBox('Baker',   all.baker  ? all.baker.pickupLb    : null, all.bakerError) +
+          compareBox('Don-Nan', all.donNan ? all.donNan.finalForceLb : null, all.donNanError) +
+          compareBox('WFD',     all.wfd    ? all.wfd.totalTensionLb  : null, all.wfdError) +
+        `</div>` +
+        (all.wfdError ? `<p class="note"><strong>WFD note:</strong> ${all.wfdError}</p>` : '') +
         `</div>`;
 
       if (all.baker) {
         const b = all.baker;
-        html += `<div class="card"><p class="card-label">Baker &mdash; Breakdown</p>` +
+        html += `<div class="card"><p class="card-label">Baker breakdown</p>` +
           `<div class="kv"><span class="k">Tubing OD / ID</span><span class="v">${b.tbg.od.toFixed(3)}&Prime; / ${b.tbg.id.toFixed(3)}&Prime;</span></div>` +
           `<div class="kv"><span class="k">F1 &mdash; Ballooning @ X2</span><span class="v">${fmtNum(b.f1Ballooning)} lb</span></div>` +
           `<div class="kv"><span class="k">F2 &mdash; Ballooning @ X1</span><span class="v">${fmtNum(b.f2Ballooning)} lb</span></div>` +
@@ -1693,7 +3365,7 @@
       }
       if (all.donNan) {
         const d = all.donNan;
-        html += `<div class="card"><p class="card-label">Don-Nan &mdash; Breakdown</p>` +
+        html += `<div class="card"><p class="card-label">Don-Nan breakdown</p>` +
           `<div class="kv"><span class="k">Tubing OD / ID</span><span class="v">${d.tbg.od.toFixed(3)}&Prime; / ${d.tbg.id.toFixed(3)}&Prime;</span></div>` +
           `<div class="kv"><span class="k">Buoyancy Force</span><span class="v">${fmtNum(d.buoyancyForce)} lb</span></div>` +
           `<div class="kv"><span class="k">Piston Effect</span><span class="v">${fmtNum(d.pistonEffect)} lb</span></div>` +
@@ -1704,7 +3376,7 @@
       }
       if (all.wfd) {
         const w = all.wfd;
-        html += `<div class="card"><p class="card-label">WFD &mdash; Breakdown</p>` +
+        html += `<div class="card"><p class="card-label">WFD breakdown</p>` +
           `<div class="kv"><span class="k">Tubing Size</span><span class="v">${w.tbg.label}</span></div>` +
           `<div class="kv"><span class="k">Chart A &mdash; Temp Effect</span><span class="v">${fmtNum(w.chartATempEffect)} lb</span></div>` +
           `<div class="kv"><span class="k">Chart B &mdash; Operating FL Effect</span><span class="v">${fmtNum(w.chartBOperatingFLEffect)} lb</span></div>` +
@@ -1713,10 +3385,9 @@
           `</div>`;
       }
 
-      html += `<p class="note">All 3 methods estimate the same pickup/tension force from the same underlying ballooning, pressure, and thermal effects, but structure the terms differently — they will not agree exactly. Shown side by side for comparison, not to pick a single "correct" answer.</p>`;
-
       resEl.innerHTML = html;
-    } catch(e) {
+      scrollResultOnMobile(resEl);
+    } catch (e) {
       errEl.innerHTML = `<div class="calc-error">${e.message}</div>`;
     }
   }
@@ -1796,7 +3467,8 @@
         `</div>` +
         `<div class="kv"><span class="k">Capacity per ft</span><span class="v">${result.capPerFt.toFixed(5)} bbl/ft</span></div>` +
         `</div>`;
-    } catch(e) { errEl.innerHTML = `<div class="calc-error">${e.message}</div>`; }
+      scrollResultOnMobile(resEl);
+    } catch (e) { errEl.innerHTML = `<div class="calc-error">${e.message}</div>`; }
   }
 
   function runCapAnnCalculation() {
@@ -1816,7 +3488,8 @@
         `</div>` +
         `<div class="kv"><span class="k">Capacity per ft</span><span class="v">${result.capPerFt.toFixed(5)} bbl/ft</span></div>` +
         `</div>`;
-    } catch(e) { errEl.innerHTML = `<div class="calc-error">${e.message}</div>`; }
+      scrollResultOnMobile(resEl);
+    } catch (e) { errEl.innerHTML = `<div class="calc-error">${e.message}</div>`; }
   }
 
   function runCapPdCalculation() {
@@ -1834,7 +3507,8 @@
         `<div class="lbl">Pump Displacement</div>` +
         `<div class="val">${fmtNum(Math.round(result.displacementBblPerDay))} <small>bbl/day</small></div>` +
         `</div></div>`;
-    } catch(e) { errEl.innerHTML = `<div class="calc-error">${e.message}</div>`; }
+      scrollResultOnMobile(resEl);
+    } catch (e) { errEl.innerHTML = `<div class="calc-error">${e.message}</div>`; }
   }
 
   function runCapPipCalculation() {
@@ -1845,9 +3519,9 @@
       const waterCut = parseFloat(document.getElementById('capWaterCut').value);
       if (isNaN(waterCut) || waterCut < 0 || waterCut > 1) throw new Error('Water Cut must be between 0 and 1 (0%\u2013100%).');
       const result = calculatePIP({
-        nlapFt:              parseFloat(document.getElementById('capNlap').value) || 0,
+        nlapFt:                parseFloat(document.getElementById('capNlap').value) || 0,
         waterCut,
-        oilGradientPsiPerFt: parseFloat(document.getElementById('capOilGradient').value) || 0,
+        oilGradientPsiPerFt:   parseFloat(document.getElementById('capOilGradient').value) || 0,
         waterGradientPsiPerFt: parseFloat(document.getElementById('capWaterGradient').value) || 0.433
       });
       resEl.innerHTML = `<div class="card result-card"><div class="result-hero">` +
@@ -1856,7 +3530,8 @@
         `</div>` +
         `<div class="kv"><span class="k">Blended Fluid Gradient</span><span class="v">${result.fluidGradientPsiPerFt.toFixed(4)} psi/ft</span></div>` +
         `</div>`;
-    } catch(e) { errEl.innerHTML = `<div class="calc-error">${e.message}</div>`; }
+      scrollResultOnMobile(resEl);
+    } catch (e) { errEl.innerHTML = `<div class="calc-error">${e.message}</div>`; }
   }
 
   /* ---------------------------------------------------------------
@@ -1878,6 +3553,7 @@
     document.getElementById('dhpAddRod').addEventListener('click', () => addDhpRodRow());
     document.getElementById('dhpAddKbar').addEventListener('click', addDhpKbarRow);
     document.getElementById('dhpCalcBtn').addEventListener('click', runDhpCalculation);
+    document.getElementById('dhpResetBtn').addEventListener('click', resetDhpForm);
 
     // TAC
     document.getElementById('tacNotReady').style.display = 'none';
@@ -1886,12 +3562,14 @@
     addTacRodRow();
     document.getElementById('tacAddRod').addEventListener('click', addTacRodRow);
     document.getElementById('tacCalcBtn').addEventListener('click', runTacCalculation);
+    document.getElementById('tacResetBtn').addEventListener('click', resetTacForm);
 
-    // TAC Overpull (3 methods)
+    // TAC Overpull
     document.getElementById('tacOverpullNotReady').style.display = 'none';
     document.getElementById('tacOverpullForm').style.display = 'block';
     document.getElementById('topTbgSize').innerHTML = topTbgOptions();
     document.getElementById('topCalcBtn').addEventListener('click', runTacOverpullCalculation);
+    document.getElementById('topResetBtn').addEventListener('click', resetTopForm);
 
     // Field Calculators
     document.getElementById('capacityNotReady').style.display = 'none';
@@ -1907,8 +3585,6 @@
 
   /* ---------------------------------------------------------------
      GENERIC CONTENT ENGINE
-     Any reference page can be populated by dropping a JSON file
-     next to index.html — no code changes needed.
   --------------------------------------------------------------- */
   function el(tag, opts={}) {
     const e = document.createElement(tag);
@@ -1918,24 +3594,31 @@
   }
 
   function buildImage(src, alt) {
+    const wrap = el('div', {class: 'ref-image-wrap'});
     const img = el('img', {class: 'ref-image'});
     img.src = src;
     img.alt = alt || '';
     img.loading = 'lazy';
-    img.onerror = function() { this.style.display = 'none'; };
-    return img;
+    img.setAttribute('referrerpolicy', 'no-referrer');
+    img.onerror = function() { wrap.style.display = 'none'; };
+
+    const hint = el('span', {class: 'zoom-hint'});
+    hint.innerHTML = `${ICONS.zoom} Zoom`;
+
+    wrap.appendChild(img);
+    wrap.appendChild(hint);
+    wrap.addEventListener('click', () => openLightbox(src, alt));
+    return wrap;
   }
 
   function renderTextBlock(card, sec) {
+    const block = el('div', {class: 'prose-block'});
     const paragraphs = Array.isArray(sec.body) ? sec.body : [sec.body];
     paragraphs.forEach(p => {
       if (!p) return;
-      const pEl = el('p', {text: p});
-      pEl.style.fontSize = '.9rem';
-      pEl.style.lineHeight = '1.55';
-      pEl.style.margin = '0 0 .5rem 0';
-      card.appendChild(pEl);
+      block.appendChild(el('p', {text: p}));
     });
+    card.appendChild(block);
   }
 
   function renderKvBlock(card, sec) {
@@ -1967,18 +3650,14 @@
   }
 
   function renderListBlock(card, sec) {
-    const list = el(sec.ordered ? 'ol' : 'ul');
-    list.style.margin = '0';
-    list.style.paddingLeft = '1.1rem';
-    list.style.fontSize = '.9rem';
-    list.style.lineHeight = '1.6';
+    const list = el(sec.ordered ? 'ol' : 'ul', {class: 'content-list'});
     (sec.items || []).forEach(item => list.appendChild(el('li', {text: item})));
     card.appendChild(list);
   }
 
   function renderImageBlock(card, sec) {
     if (!sec.src) return;
-    card.appendChild(buildImage(sec.src, sec.alt));
+    card.appendChild(buildImage(sec.src, sec.alt || sec.caption || ''));
     if (sec.caption) card.appendChild(el('p', {class: 'ref-image-caption', text: sec.caption}));
   }
 
@@ -2002,6 +3681,7 @@
   }
 
   function renderTabs(container, tabs) {
+    const tabWrap    = el('div', {class: 'tabs-wrap'});
     const tabBar     = el('div', {class: 'tabs'});
     const tabContent = el('div');
     tabs.forEach((tab, i) => {
@@ -2015,7 +3695,8 @@
       });
       tabBar.appendChild(btn);
     });
-    container.appendChild(tabBar);
+    tabWrap.appendChild(tabBar);
+    container.appendChild(tabWrap);
     container.appendChild(tabContent);
     if (tabs.length) renderSections(tabContent, tabs[0].sections);
   }
@@ -2023,6 +3704,7 @@
   function renderContentPage(container, data) {
     container.innerHTML = '';
     if (data.intro) container.appendChild(el('p', {class: 'section-sub', text: data.intro}));
+    if (data.intro) container.lastChild.style.marginBottom = '1.1rem';
     renderSections(container, data.sections);
     if (data.tabs?.length) renderTabs(container, data.tabs);
   }
@@ -2034,66 +3716,46 @@
       renderContentPage(container, data);
       if (stub) stub.style.display = 'none';
     }).catch(() => {
-      // File not present yet — leave the friendly stub message showing.
+      // Leave fallback notice visible if JSON missing.
     });
   });
 
-  // Kick off data loading
   loadAllData();
-
 </script>
 <script>
-  // Register the service worker for offline use + background auto-update.
-  // Registration is separate from the main app IIFE so a SW failure
-  // (e.g. running from file:// instead of a real host) never blocks the app.
-  if('serviceWorker' in navigator){
-    window.addEventListener('load', function(){
-      navigator.serviceWorker.register('sw.js').catch(function(err){
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('sw.js').catch(function(err) {
         console.log('Service worker registration failed:', err);
       });
     });
   }
 
-  // ---------------------------------------------------------------
-  // PWA install button.
-  // Chrome/Edge/Android fire 'beforeinstallprompt' when the app meets
-  // install criteria (served over https/localhost, has a valid manifest
-  // + service worker, not already installed). We capture that event
-  // instead of letting the browser show its own mini-infobar, so we can
-  // trigger the native install prompt from our own visible button.
-  //
-  // NOTE: iOS Safari never fires this event — there is no programmatic
-  // install API there. iOS users still install via Share > Add to Home
-  // Screen manually; the button simply never appears for them, which is
-  // expected, not a bug.
-  // ---------------------------------------------------------------
   var deferredInstallPrompt = null;
   var installBtn = document.getElementById('installBtn');
 
-  function isAlreadyInstalled(){
+  function isAlreadyInstalled() {
     return window.matchMedia('(display-mode: standalone)').matches ||
-           window.navigator.standalone === true; // iOS home-screen launch flag
+           window.navigator.standalone === true;
   }
 
-  if(installBtn && !isAlreadyInstalled()){
-    window.addEventListener('beforeinstallprompt', function(e){
+  if (installBtn && !isAlreadyInstalled()) {
+    window.addEventListener('beforeinstallprompt', function(e) {
       e.preventDefault();
       deferredInstallPrompt = e;
       installBtn.style.display = 'inline-flex';
     });
 
-    installBtn.addEventListener('click', function(){
-      if(!deferredInstallPrompt) return;
+    installBtn.addEventListener('click', function() {
+      if (!deferredInstallPrompt) return;
       installBtn.style.display = 'none';
       deferredInstallPrompt.prompt();
-      deferredInstallPrompt.userChoice.then(function(){
-        // Whether accepted or dismissed, this prompt instance is spent —
-        // Chrome will fire a fresh beforeinstallprompt later if eligible.
+      deferredInstallPrompt.userChoice.then(function() {
         deferredInstallPrompt = null;
       });
     });
 
-    window.addEventListener('appinstalled', function(){
+    window.addEventListener('appinstalled', function() {
       installBtn.style.display = 'none';
       deferredInstallPrompt = null;
     });
