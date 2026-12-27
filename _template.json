@@ -1,0 +1,76 @@
+{
+  "_meta": {
+    "note": "This is a TEMPLATE showing every supported block type. Copy the shape you need into surface-unit.json / tac.json / seating-nipple.json / fishing-tools.json. Delete blocks you don't use. The app picks these files up automatically on load — no code changes needed.",
+    "last_updated": "2026-08-23"
+  },
+
+  "intro": "Optional one-line summary shown under the page title, above all sections and tabs.",
+
+  "sections": [
+
+    {
+      "type": "text",
+      "heading": "Overview",
+      "body": "A single paragraph of plain text. Body can also be an array of strings for multiple paragraphs, e.g. [\"First paragraph.\", \"Second paragraph.\"]",
+      "note": "Optional small note shown under this block."
+    },
+
+    {
+      "type": "kv",
+      "heading": "Key Specs",
+      "items": [
+        { "k": "Max Working Pressure", "v": "5,000 psi" },
+        { "k": "Material", "v": "4140 alloy steel" },
+        { "k": "Connection", "v": "2-7/8\" EUE" }
+      ]
+    },
+
+    {
+      "type": "table",
+      "heading": "Size Chart",
+      "columns": ["Size (in)", "OD (in)", "Max Load (lbf)"],
+      "rows": [
+        ["2-3/8", "2.875", "40000"],
+        ["2-7/8", "3.500", "55000"]
+      ]
+    },
+
+    {
+      "type": "list",
+      "heading": "Steps / Notes",
+      "ordered": true,
+      "items": [
+        "First step or point.",
+        "Second step or point.",
+        "Third step or point."
+      ]
+    },
+
+    {
+      "type": "image",
+      "heading": "Photo",
+      "src": "images/example.png",
+      "alt": "Short description for accessibility",
+      "caption": "Optional caption shown under the image.",
+      "note": "Path is relative to index.html — e.g. put files in an 'images' folder next to it and reference 'images/filename.png'. If the file isn't found yet, the image just quietly stays hidden instead of showing a broken-image icon."
+    }
+
+  ],
+
+  "tabs": [
+    {
+      "_comment": "Optional. Use this when the page needs sub-categories the user switches between (like the Rods page's D78/N97 grade tabs) — e.g. Surface Unit types (Conventional / Mark II / Air Balanced), or TAC models. Omit 'tabs' entirely if the page doesn't need it. Anything in 'sections' above still shows above the tabs on every tab.",
+      "label": "Tab Name (shown on the tab button)",
+      "sections": [
+        { "type": "text", "heading": "Overview", "body": "Content specific to this tab only." },
+        { "type": "kv", "heading": "Specs", "items": [ { "k": "Example", "v": "Value" } ] }
+      ]
+    },
+    {
+      "label": "Another Tab Name",
+      "sections": [
+        { "type": "text", "body": "Each tab can use any mix of text / kv / table / list blocks, same as the top-level 'sections' array." }
+      ]
+    }
+  ]
+}

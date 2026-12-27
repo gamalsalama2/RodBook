@@ -1,0 +1,59 @@
+{
+  "_meta": {
+    "title": "RodBook Calculation Constants & Lookup Tables",
+    "description": "All fixed constants and lookup tables used by the calculators. Edit here — no code changes needed.",
+    "last_updated": "2026-11-22"
+  },
+  "constants": {
+    "rod_length_ft": 25,
+    "kbar_default_wt_lb_ft": 6.1,
+    "buoyancy_factor_per_sg": 0.128,
+    "baker_pi_approx": 3.14,
+    "baker_thermal_coeff_psi_per_f": 207,
+    "donnan_thermal_expansion_coeff": 0.0000069,
+    "pump_displacement_factor": 0.1166,
+    "water_gradient_psi_per_ft": 0.433
+  },
+  "annulus_capacity": [
+    { "csgSize": "5 1/2\"", "tbgSize": "2 7/8\"", "csgWeight": 14,   "capPerFt": 0.01637 },
+    { "csgSize": "5 1/2\"", "tbgSize": "2 7/8\"", "csgWeight": 15.5, "capPerFt": 0.01577 },
+    { "csgSize": "5 1/2\"", "tbgSize": "2 7/8\"", "csgWeight": 17,   "capPerFt": 0.01522 },
+    { "csgSize": "5 1/2\"", "tbgSize": "2 7/8\"", "csgWeight": 20,   "capPerFt": 0.01415 },
+    { "csgSize": "5 1/2\"", "tbgSize": "2 3/8\"", "csgWeight": 14,   "capPerFt": 0.01892 },
+    { "csgSize": "5 1/2\"", "tbgSize": "2 3/8\"", "csgWeight": 15.5, "capPerFt": 0.01832 },
+    { "csgSize": "5 1/2\"", "tbgSize": "2 3/8\"", "csgWeight": 17,   "capPerFt": 0.01777 },
+    { "csgSize": "5 1/2\"", "tbgSize": "2 3/8\"", "csgWeight": 20,   "capPerFt": 0.01670 },
+    { "csgSize": "5 1/2\"", "tbgSize": "3.5\"",   "csgWeight": 14,   "capPerFt": 0.01250 },
+    { "csgSize": "5 1/2\"", "tbgSize": "3.5\"",   "csgWeight": 15.5, "capPerFt": 0.01190 },
+    { "csgSize": "5 1/2\"", "tbgSize": "3.5\"",   "csgWeight": 17,   "capPerFt": 0.01135 },
+    { "csgSize": "5 1/2\"", "tbgSize": "3.5\"",   "csgWeight": 20,   "capPerFt": 0.01028 },
+    { "csgSize": "7\"",     "tbgSize": "3.5\"",   "csgWeight": 29,   "capPerFt": 0.02524 },
+    { "csgSize": "7\"",     "tbgSize": "3.5\"",   "csgWeight": 26,   "capPerFt": 0.02639 },
+    { "csgSize": "7\"",     "tbgSize": "2 7/8\"", "csgWeight": 29,   "capPerFt": 0.02911 },
+    { "csgSize": "7\"",     "tbgSize": "2 7/8\"", "csgWeight": 26,   "capPerFt": 0.03023 },
+    { "csgSize": "9 5/8\"", "tbgSize": "3.5\"",   "csgWeight": 47,   "capPerFt": 0.06130 },
+    { "csgSize": "9 5/8\"", "tbgSize": "3.5\"",   "csgWeight": 43,   "capPerFt": 0.06255 },
+    { "csgSize": "9 5/8\"", "tbgSize": "3.5\"",   "csgWeight": 36,   "capPerFt": 0.06540 },
+    { "csgSize": "9 5/8\"", "tbgSize": "2 7/8\"", "csgWeight": 47,   "capPerFt": 0.06517 },
+    { "csgSize": "9 5/8\"", "tbgSize": "2 7/8\"", "csgWeight": 43,   "capPerFt": 0.06642 },
+    { "csgSize": "9 5/8\"", "tbgSize": "2 7/8\"", "csgWeight": 36,   "capPerFt": 0.06927 }
+  ],
+  "wfd_chart": {
+    "chart_a_x": [10,20,30,40,50,60,70,80,90,100,110,120,130,140,150,160,170,180,190,200],
+    "chart_bc_x": [500,1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000,6500,7000,7500,8000,8500,9000,9500,10000],
+    "sizes": [
+      { "od": 2.375, "label": "2-3/8\"",
+        "chartA": [1400,2700,4100,5400,6800,8100,9500,10800,12200,13500,14900,16200,17600,18900,20300,21600,23000,24500,25700,27000],
+        "chartB": [800,1600,2400,3100,3900,4700,5500,6200,7000,7800,8600,9300,10100,10900,11700,12400,13200,14000,14800,15550],
+        "chartC": [200,400,600,900,1100,1300,1500,1800,2000,2200,2500,2700,2900,3100,3400,3600,3800,4100,4300,4500] },
+      { "od": 2.875, "label": "2-7/8\"",
+        "chartA": [1900,3800,5700,7500,9400,11300,13200,15000,16900,18800,20700,22500,24400,26300,28200,30000,31900,33800,35700,37500],
+        "chartB": [1200,2300,3400,4600,5700,6800,8000,9100,10300,11400,12500,13700,14800,15900,17100,18200,19300,20500,21600,22800],
+        "chartC": [300,600,900,1200,1500,1900,2200,2500,2800,3100,3400,3800,4100,4400,4700,5000,5300,5700,6000,6300] },
+      { "od": 3.5, "label": "3 1/2\"",
+        "chartA": [2700,5400,8100,10800,13400,16100,18800,21500,24200,26800,29500,32200,34900,37600,40200,42900,45600,48300,51000,53700],
+        "chartB": [1700,3400,5100,6800,8500,10100,11800,13500,15200,16900,18600,20200,21900,23600,25300,27000,28700,30300,32000,33700],
+        "chartC": [400,900,1300,1800,2200,2700,3100,3600,4000,4500,4900,5400,5800,6300,6700,7200,7700,8100,8600,9000] }
+    ]
+  }
+}

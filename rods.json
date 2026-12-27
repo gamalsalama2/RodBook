@@ -1,0 +1,224 @@
+{
+  "_meta": {
+    "title": "Sucker Rod Reference Data",
+    "description": "Edit this file to add/remove rod grades or sizes — any field you add to a size entry shows up as a column on the Rods page automatically. Standard fields: size (nominal, inches), weight_lb_ft (weight per foot, includes coupling), max_pull_lbf (maximum recommended weight indicator pull to unseat a stuck pump - 90% of minimum yield strength, straight steady pull, NOT a shock load). Add field names to hidden_fields below to hide a column without deleting the data. The top-level 'kbars' array holds K-Bar/sinker bar weight-per-ft by size, used by the Unset DH Pump calculator's K-Bar rows (no grade/tension, weight only). Each grade may optionally have an 'image' field (e.g. 'images/rod-d78.png', relative to index.html) shown above that grade's table; missing/incorrect image paths just stay hidden, no broken-image icon. The top-level 'extra_tabs' array adds extra tab buttons alongside the grade tabs for free-form content that isn't a grade table — each tab has a 'label' and a 'sections' array using the same block types (text/kv/table/list/image) documented in _template.json.",
+    "source": "Norris (ChampionX) Maximum Recommended Weight Indicator Pull table; Norris / O'Bannon Well Servicing Tools Catalog",
+    "last_updated": "2026-11-19",
+    "hidden_fields": []
+  },
+  "grades": [
+    {
+      "id": "D78",
+      "name": "Norris D78 (API Grade DA equivalent)",
+      "group_note": "Same max-pull table applies to Norris D75, D78, D90 (grouped by manufacturer)",
+      "image": "images/rod-d78.png",
+      "sizes": [
+        { "size": "5/8",   "weight_lb_ft": 1.14, "max_pull_lbf": 24850 },
+        { "size": "3/4",   "weight_lb_ft": 1.62, "max_pull_lbf": 35780 },
+        { "size": "7/8",   "weight_lb_ft": 2.19, "max_pull_lbf": 48700 },
+        { "size": "1",     "weight_lb_ft": 2.89, "max_pull_lbf": 63625 },
+        { "size": "1-1/8", "weight_lb_ft": 3.68, "max_pull_lbf": 80500 }
+      ]
+    },
+    {
+      "id": "N97",
+      "name": "Norris N97 (API Grade HS equivalent)",
+      "group_note": "Same max-pull table applies to Norris 96 and 97 grades (grouped by manufacturer)",
+      "image": "images/rod-n97.png",
+      "sizes": [
+        { "size": "5/8",   "weight_lb_ft": 1.14, "max_pull_lbf": 31750 },
+        { "size": "3/4",   "weight_lb_ft": 1.62, "max_pull_lbf": 45725 },
+        { "size": "7/8",   "weight_lb_ft": 2.19, "max_pull_lbf": 62200 },
+        { "size": "1",     "weight_lb_ft": 2.89, "max_pull_lbf": 81250 },
+        { "size": "1-1/8", "weight_lb_ft": 3.68, "max_pull_lbf": 102880 },
+        { "size": "1-1/4", "weight_lb_ft": 4.47, "max_pull_lbf": 127000 }
+      ]
+    }
+  ],
+  "kbars": [
+    { "size": "7/8",   "weight_lb_ft": 2.224 },
+    { "size": "1",     "weight_lb_ft": 2.904 },
+    { "size": "1-1/2", "weight_lb_ft": 6.1 }
+  ],
+  "extra_tabs": [
+    {
+      "label": "Norris Rods",
+      "sections": [
+        {
+          "type": "image",
+          "heading": "Sucker Rod & Pin Dimensions",
+          "src": "images/rod-dimensions.png",
+          "alt": "Norris sucker rod pin, wrench square, bead, and body dimensional diagram",
+          "caption": "D (Body), D_T (Thread), D_F (Pin Shoulder), W_S / L_WS (Wrench Square), D_U (Bead)."
+        },
+        {
+          "type": "table",
+          "heading": "Norris Sucker Rods & Pony Rods — Dimensions",
+          "columns": [
+            "Rod Body (D)",
+            "Thread (D_T)",
+            "Pin Shoulder OD (D_F)",
+            "Wrench Square Width (W_S)",
+            "Wrench Square Length¹ (L_WS)",
+            "Bead OD (D_U)",
+            "Sucker Rod Length²",
+            "Pony Rod Lengths²"
+          ],
+          "rows": [
+            ["5/8\"", "15/16\"-10 TPI", "1-1/4\"", "7/8\"", "1-1/4\"", "1-7/32\"", "296\" or 356\"", "20\", 44\", 68\", 92\", 116\", 140\""],
+            ["3/4\"", "1-1/16\"-10 TPI", "1-1/2\"", "1\"", "1-1/4\"", "1-13/32\"", "296\" or 356\"", "20\", 44\", 68\", 92\", 116\", 140\""],
+            ["7/8\"", "1-3/16\"-10 TPI", "1-5/8\"", "1\"", "1-1/4\"", "1-1/2\"", "296\" or 356\"", "20\", 44\", 68\", 92\", 116\", 140\""],
+            ["1\"", "1-3/8\"-10 TPI", "2\"", "1-5/16\"", "1-1/2\"", "1-29/32\"", "296\" or 356\"", "20\", 44\", 68\", 92\", 116\", 140\""],
+            ["1-1/8\"", "1-9/16\"-10 TPI", "2-1/4\"", "1-1/2\"", "1-5/8\"", "2-3/16\"", "296\" or 356\"", "20\", 44\", 68\", 92\", 116\", 140\""],
+            ["1-1/4\"", "1-9/16\"-10 TPI", "2-1/4\"", "1-1/2\"", "1-5/8\"", "2-3/16\"", "296\" or 356\"", "20\", 44\", 68\", 92\", 116\", 140\""]
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "Norris Drive Rods — Dimensions",
+          "columns": [
+            "Rod Body (D)",
+            "Thread (D_T)",
+            "Pin Shoulder OD (D_F)",
+            "Wrench Square Width (W_S)",
+            "Wrench Square Length¹ (L_WS)",
+            "Bead OD (D_U)",
+            "Drive Rod Lengths² (L_D)"
+          ],
+          "rows": [
+            ["1\"", "1-3/16\"-10 TPI", "1-5/8\"", "1\"", "1-1/4\"", "1-1/2\"", "10\", 20\", 44\", 68\", 82\", 116\", 140\", 296\""],
+            ["1-1/4\"", "1-3/8\"-10 TPI", "2\"", "1-5/16\"", "1-1/2\"", "1-29/32\"", "10\", 20\", 44\", 68\", 82\", 116\", 140\", 296\""],
+            ["1-1/2\"", "1-9/16\"-10 TPI", "2-1/4\"", "1-1/2\"", "1-5/8\"", "2-3/16\"", "10\", 20\", 44\", 68\", 82\", 116\", 140\", 296\""]
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Footnotes",
+          "items": [
+            "¹ Minimum length, exclusive of fillet.",
+            "² Measured from contact face of pin shoulder to contact face of pin shoulder (± 2\")."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "Couplings",
+      "sections": [
+        {
+          "type": "image",
+          "heading": "Coupling Cross-Section & Dimensions",
+          "src": "images/coupling-dimensions.png",
+          "alt": "Norris sucker rod coupling cross-section showing OD, thread diameter D_T, and length L",
+          "caption": "OD (Outside Diameter), D_T (Thread Diameter), L (Length)."
+        },
+        {
+          "type": "table",
+          "heading": "Norris Coupling Dimensions",
+          "columns": ["Rod Body (D_R)", "OD Type", "Outside Diameter (OD)", "Thread (D_T)", "Length¹ (L)"],
+          "rows": [
+            ["5/8\"", "Slimhole", "1-1/4\"", "15/16\"-10 TPI", "4\""],
+            ["", "Fullsize", "1-1/2\"", "", ""],
+            ["3/4\"", "Slimhole", "1-1/2\"", "1-1/16\"-10 TPI", "4\""],
+            ["", "Fullsize", "1-5/8\"", "", ""],
+            ["", "Oversize", "1-13/16\"", "", ""],
+            ["7/8\"", "Slimhole", "1-5/8\"", "1-3/16\"-10 TPI", "4\""],
+            ["", "Fullsize", "1-13/16\"", "", ""],
+            ["", "Oversize", "2\"", "", ""],
+            ["1\"", "Slimhole", "2\"", "1-3/8\"-10 TPI", "4\""],
+            ["", "Fullsize", "2-3/16\"", "", ""],
+            ["", "Oversize", "2-3/8\"", "", ""],
+            ["1-1/8\"", "Slimhole", "2-1/4\"", "1-9/16\"-10 TPI", "4-1/2\""],
+            ["", "Fullsize", "2-3/8\"", "", ""]
+          ]
+        },
+        {
+          "type": "list",
+          "heading": "Footnote",
+          "items": [
+            "¹ Minimum length measured from contact shoulder to contact shoulder (+ 0.062\")."
+          ]
+        }
+      ]
+    },
+    {
+      "label": "K-Bar, PR & Guides",
+      "sections": [
+        {
+          "type": "image",
+          "heading": "Sinker Bar (K-Bar) Dimensions",
+          "src": "images/kbar-dimensions.png",
+          "alt": "Norris sinker bar dimensional diagram showing body diameter D, thread S_T, pin shoulder D_F, wrench flat W_S / L_WS, and length L",
+          "caption": "D (Bar Body), S_T (Thread), D_F (Pin Shoulder), W_S / L_WS (Wrench Flat), L (Length)."
+        },
+        {
+          "type": "table",
+          "heading": "Norris Sinker Bars (K-Bars)",
+          "columns": [
+            "Bar Body (D)",
+            "Thread (S_T)",
+            "Pin Shoulder OD (D_F)",
+            "Wrench Flat Width (W_S)",
+            "Wrench Flat Length¹ (L_WS)",
+            "Available Lengths² (L)"
+          ],
+          "rows": [
+            ["1-1/4\"", "15/16\"-10 TPI", "1-1/4\"", "1\"", "1-1/4\"", "240\", 300\", 360\""],
+            ["1-3/8\"", "15/16\"-10 TPI", "1-3/8\"", "1\"", "1-1/4\"", "240\", 300\", 360\""],
+            ["1-3/8\"", "1-1/16\"-10 TPI", "1-3/8\"", "1\"", "1-1/4\"", "240\", 300\", 360\""],
+            ["1-1/2\"", "1-1/16\"-10 TPI", "1-1/2\"", "1-5/16\"", "1-1/2\"", "240\", 300\", 360\""],
+            ["1-1/2\"", "1-3/16\"-10 TPI", "1-1/2\"", "1-5/16\"", "1-1/2\"", "240\", 300\", 360\""],
+            ["1-5/8\"", "1-3/16\"-10 TPI", "1-5/8\"", "1-5/16\"", "1-1/2\"", "240\", 300\", 360\""],
+            ["1-3/4\"", "1-3/16\"-10 TPI", "1-3/4\"", "1-1/2\"", "1-5/8\"", "240\", 300\", 360\""],
+            ["2\"", "1-3/8\"-10 TPI", "2\"", "1-1/2\"", "1-5/8\"", "240\", 300\", 360\""]
+          ],
+          "note": "¹ Minimum length, exclusive of fillet. ² Measured from contact face of pin shoulder to contact face of pin shoulder (± 2\")."
+        },
+        {
+          "type": "image",
+          "heading": "Polished Rod Diagram",
+          "src": "images/polished-rod.png",
+          "alt": "Norris polished rod dimensional diagram showing body diameter D_PR, pin thread P_T, and length L",
+          "caption": "D_PR (Polished Rod Diameter), P_T (Pin Thread), L (Overall Length)."
+        },
+        {
+          "type": "table",
+          "heading": "Norris Polished Rods",
+          "columns": [
+            "Polished Rod OD (D_PR)",
+            "Pin Thread (P_T)",
+            "Standard Lengths¹ (L)"
+          ],
+          "rows": [
+            ["1-1/8\"", "15/16\"-10 TPI", "8', 11', 16', 22', 24', 26'"],
+            ["1-1/8\"", "1-1/16\"-10 TPI", "8', 11', 16', 22', 24', 26'"],
+            ["1-1/4\"", "1-3/16\"-10 TPI", "11', 16', 22', 24', 26', 30', 36'"],
+            ["1-1/2\"", "1-3/8\"-10 TPI", "16', 22', 24', 26', 30', 36'"]
+          ],
+          "note": "¹ Measured from outer end of pin to outer end of pin (± 2\")."
+        },
+        {
+          "type": "image",
+          "heading": "Valve Rod Guide Diagram",
+          "src": "images/valve-rod-guide.png",
+          "alt": "Valve rod guide diagram showing fishing neck OD",
+          "caption": "Valve Rod Guide showing fishing neck outside diameter (OD)."
+        },
+        {
+          "type": "table",
+          "heading": "Valve Rod Guides",
+          "columns": [
+            "Tubing Size",
+            "Fishing Neck OD"
+          ],
+          "rows": [
+            ["1-1/2\" Tubing", "1-1/4\""],
+            ["2-1/16\" Tubing", "1-1/2\""],
+            ["2-3/8\" Tubing", "1-1/2\""],
+            ["2-7/8\" Tubing", "1-5/8\""],
+            ["3-1/2\" Tubing", "1-5/8\""]
+          ]
+        }
+      ]
+    }
+  ]
+}
