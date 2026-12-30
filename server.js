@@ -19,7 +19,7 @@ app.use((req, res, next) => {
 
 app.use(express.static(__dirname, {
   setHeaders(res, filePath) {
-    if (filePath.endsWith('sw.js')) {
+    if (filePath.endsWith('sw.js') || filePath.endsWith('manifest.json') || /icon-.*\.png$/.test(filePath)) {
       res.setHeader('Cache-Control', 'no-cache');
     }
   }
