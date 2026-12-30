@@ -9,7 +9,6 @@ package.json
 package-lock.json
 bun.lock
 metadata.json
-wrangler.jsonc
 _template.json
 HANDOFF.md
 README.md
