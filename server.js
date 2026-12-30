@@ -10,7 +10,7 @@ const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
 app.use((req, res, next) => {
-  const blocked = ['/server.js', '/build.mjs', '/package.json', '/package-lock.json', '/bun.lock', '/metadata.json', '/.assetsignore', '/_headers'];
+  const blocked = ['/server.js', '/build.mjs', '/package.json', '/package-lock.json', '/bun.lock', '/metadata.json', '/wrangler.jsonc', '/.assetsignore', '/_headers'];
   if (blocked.includes(req.path) || req.path.startsWith('/node_modules')) {
     return res.status(404).end();
   }
