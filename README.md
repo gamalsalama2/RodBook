@@ -7,7 +7,7 @@
 
 **Rod Pump Field Handbook (RodBook)** is a mobile-first Progressive Web Application (PWA) tailored for petroleum production engineers, rig supervisors, and field technicians working with sucker-rod pumping systems.
 
-It combines comprehensive engineering reference tables (sucker rods, tubing, surface units, downhole tools) with four field-tested calculation engines, offering instant calculations directly in the field—even with zero cellular connectivity.
+It combines comprehensive engineering reference tables (sucker rods, tubing, surface units, downhole tools) with four field-tested calculation engines, offering instant calculations directly in the field—even with zero cellular connectivity. 
 
 ---
 
