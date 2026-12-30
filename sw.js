@@ -13,7 +13,7 @@
  * those are picked up automatically the next time the user is online).
  */
 
-var CACHE_VERSION = 'rodbook-cache-v3';
+var CACHE_VERSION = 'rodbook-cache-v4';
 
 var CORE_ASSETS = [
   './',
